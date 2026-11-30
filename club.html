@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rewind Badge Club</title>
+<meta name="description" content="Pick the Ente Rewind badge you got and see how many others are in your club.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@500;600;700;800&family=Nunito:wght@800;900&family=Inter:wght@400;500&display=swap">
+<style>
+:root{--ink:#17130F;--cream:#FFF6E3;--pink:#F9409A;--gutter:clamp(16px,5vw,64px)}
+*{box-sizing:border-box;margin:0}
+body{font-family:Figtree,system-ui,sans-serif;font-size:clamp(17px,1.35vw,20px);line-height:1.5;color:var(--ink);background:var(--pink)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 var(--gutter)}
+nav{display:flex;justify-content:space-between;align-items:center;padding:24px var(--gutter)}
+.navlink{font-weight:700;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:99px;padding:8px 20px;text-decoration:none;box-shadow:3px 3px 0 var(--ink)}
+.sticker{font-family:"Bagel Fat One",sans-serif;font-weight:400;color:#fff;-webkit-text-stroke:.11em var(--ink);paint-order:stroke fill;text-shadow:.045em .06em 0 var(--ink);line-height:1}
+h1{font-size:clamp(52px,7vw,104px);margin-top:16px}
+.meet{padding:0 0 96px}
+.pi{position:relative;transition:transform .25s ease-out}
+.pi i{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:.75;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;background:linear-gradient(115deg,transparent calc(var(--sx,50%) - 22%),rgba(255,245,200,.85) var(--sx,50%),transparent calc(var(--sx,50%) + 22%))}
+.meet .intro{margin:16px 0 40px}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;perspective:900px}
+.bpick{appearance:none;background:none;border:0;padding:8px 6px 12px;border-radius:20px;cursor:pointer;font:inherit;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:6px;transition:background .25s ease,transform .25s ease}
+.bpick:hover{background:rgba(255,246,227,.22)}
+.bpick:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.bpick .pi{display:block;width:100%}
+.bpick img{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 10px rgba(0,0,0,.28))}
+.bn{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+
+.clubcard{display:grid;grid-template-columns:220px 1fr;gap:32px;align-items:center;margin-top:40px;background:var(--cream);border:4px solid var(--ink);border-radius:28px;box-shadow:8px 8px 0 var(--ink);padding:28px 32px}
+.clubcard[hidden]{display:none}
+.clubcard img{width:100%;height:auto;filter:drop-shadow(0 12px 12px rgba(0,0,0,.3))}
+.cctag{font-weight:800;text-transform:none;color:#C2185B}
+.clubcard h3{font:400 clamp(36px,4vw,56px)/1 "Bagel Fat One",sans-serif;margin:4px 0 6px}
+.ccdesc{font-weight:600;margin-bottom:16px}
+.ccstat{font-size:18px}.ccstat b{font:400 1.5em "Bagel Fat One",sans-serif}
+.ccbar{height:14px;border:3px solid var(--ink);border-radius:99px;background:#fff;overflow:hidden;margin:12px 0 8px;max-width:420px}
+.ccbar span{display:block;height:100%;width:0;background:var(--pink);transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.ccrare{font-weight:700}
+.ccchange{margin-top:16px;font:inherit;font-weight:800;background:none;border:0;text-decoration:underline;cursor:pointer;color:var(--ink);padding:0}
+.clubnote{margin-top:32px;max-width:44em;font-size:14px;font-weight:600;opacity:.85}
+
+/* badge card: tap a badge and it flips up into its own trading card, coloured from the badge */
+.bdlg{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;visibility:hidden;pointer-events:none}
+.bdlg.open{visibility:visible;pointer-events:auto}
+.bdlg .bk{position:absolute;inset:0;background:color-mix(in srgb,var(--ca) 55%,#17130F);opacity:0;transition:opacity .35s ease,background .45s ease}
+.bdlg.open .bk{opacity:.86}
+.bcard{--ca:#F25523;--cb:#FFB13B;position:relative;width:min(420px,92vw,calc((100svh - 110px)*.68));aspect-ratio:420/618;border-radius:28px;border:4px solid var(--ink);box-shadow:8px 10px 0 var(--ink);
+  background:linear-gradient(160deg,var(--ca) 0%,var(--cb) 100%);overflow:hidden;transform-origin:50% 50%;transition:background .45s ease;container-type:inline-size}
+.bcard::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 38px,rgba(255,255,255,.12) 38px 44px,transparent 44px 120px);pointer-events:none}
+.bc-chip{position:absolute;left:6%;top:3.2%;right:16%;z-index:3;background:#FFF6E3;border:3px solid var(--ink);border-radius:14px;box-shadow:3px 3px 0 var(--ink);padding:.55em .9em;font:800 4.1cqw/1.2 Figtree,sans-serif;rotate:-2deg}
+.bc-x{position:absolute;right:4%;top:3%;z-index:4;width:11cqw;height:11cqw;border-radius:50%;border:3px solid var(--ink);background:#fff;box-shadow:2px 2px 0 var(--ink);font:800 6cqw/1 Figtree;cursor:pointer;display:grid;place-items:center;color:var(--ink)}
+.bc-art{position:absolute;left:6%;right:6%;top:13%;height:52%;border-radius:20px;border:3px solid var(--ink);overflow:hidden;
+  background:radial-gradient(circle at 50% 46%,#FFF6E3 0 22%,transparent 60%),repeating-conic-gradient(from 0deg at 50% 46%,color-mix(in srgb,var(--cb) 70%,#fff) 0 7.5deg,color-mix(in srgb,var(--cb) 40%,#fff) 7.5deg 15deg)}
+.bc-art img{position:absolute;left:50%;top:44%;width:66%;height:auto;translate:-50% -50%;filter:drop-shadow(0 14px 12px rgba(23,19,15,.35));animation:bcBob 3.2s ease-in-out infinite}
+@keyframes bcBob{50%{transform:translateY(-4%) rotate(2deg)}}
+.bc-art .sp{position:absolute;width:5cqw;aspect-ratio:1;background:#fff;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);animation:bcTw 2.4s ease-in-out infinite}
+@keyframes bcTw{50%{transform:scale(.4) rotate(45deg);opacity:.5}}
+.bc-name{position:absolute;right:5%;top:60.5%;z-index:3;font:400 10.5cqw/1 "Bagel Fat One",sans-serif;color:#fff;-webkit-text-stroke:.11em var(--ink);paint-order:stroke fill;text-shadow:.04em .06em 0 var(--ink);rotate:-3deg;text-align:right;max-width:90%}
+.bc-rows{position:absolute;left:6%;right:6%;top:69.5%;bottom:11.5%;background:#FFF6E3;border:3px solid var(--ink);border-radius:18px;display:grid;grid-template-rows:repeat(3,1fr);overflow:hidden}
+.bc-row{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:3cqw;padding:0 4cqw;border-top:2px solid color-mix(in srgb,var(--ink) 14%,transparent)}
+.bc-row:first-child{border-top:0}
+.bc-row i{width:6.5cqw;aspect-ratio:1;border-radius:50%;border:2px solid var(--ink);background:var(--ca)}
+.bc-row:nth-child(2) i{background:var(--cb)}.bc-row:nth-child(3) i{background:#fff}
+.bc-row div{display:flex;justify-content:space-between;align-items:baseline;gap:2cqw;min-width:0}
+.bc-row b{font:800 3.3cqw/1.1 Figtree;letter-spacing:.04em;white-space:nowrap}
+.bc-row span{font:700 3.6cqw/1.2 Figtree;text-align:right}
+.bc-row em{font-style:normal;background:color-mix(in srgb,var(--cb) 45%,#fff);border:2px solid var(--ink);border-radius:99px;padding:.15em .7em;white-space:nowrap}
+.bc-foot{position:absolute;left:6%;right:6%;bottom:2.6%;height:7%;display:flex;align-items:center;justify-content:space-between;gap:2cqw}
+.bc-nav{width:9cqw;height:9cqw;border-radius:50%;border:3px solid var(--ink);background:#fff;box-shadow:2px 2px 0 var(--ink);cursor:pointer;font:800 5cqw/1 Figtree;display:grid;place-items:center;color:var(--ink);flex:none}
+.bc-mine{flex:1;height:100%;border-radius:99px;border:3px solid var(--ink);background:var(--ink);color:#fff;font:800 3.8cqw/1 Figtree;cursor:pointer;box-shadow:2px 2px 0 rgba(23,19,15,.4)}
+.bc-mine.in{background:#FFF6E3;color:var(--ink)}
+.bc-n{position:absolute;left:0;right:0;top:calc(100% + 14px);text-align:center;color:#fff;font:800 15px/1 Figtree;letter-spacing:.06em}
+.bdlg .bwrap{position:relative}
+@media (prefers-reduced-motion:reduce){.bc-art img,.bc-art .sp{animation:none}}
+
+/* fewer words (boss 4 Nov): the badge fills the card, one line on top, the club count at the bottom */
+.bc-art{top:14.5%!important;height:69%!important}.bc-art img{top:50%!important;width:86%!important}
+.bc-mine{display:grid;place-items:center;margin:0;background:#FFF6E3!important;color:var(--ink)!important;cursor:default;font:800 4.2cqw/1 Figtree!important}
+.bc-foot{height:8.5%!important;bottom:3.4%!important}
+
+/* hover (boss 4 Nov): no box, no plain scale. The pin is picked up: it lifts, wobbles once like it was flicked, and its shadow drops away under it */
+.bpick:hover{background:none!important}
+.bpick img{transition:filter .3s ease}
+.bpick .pi{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+@media (hover:hover){
+.bpick:hover .pi{transform:translateY(-10px)}
+.bpick:hover img{filter:drop-shadow(0 22px 14px rgba(0,0,0,.32));animation:pinWob .6s ease-out}
+}
+@keyframes pinWob{0%{transform:rotate(0)}25%{transform:rotate(-6deg)}50%{transform:rotate(4deg)}75%{transform:rotate(-2deg)}100%{transform:rotate(0)}}
+@media (prefers-reduced-motion:reduce){.bpick:hover img{animation:none}}
+
+/* MINIMAL card (boss 4 Nov): one flat badge colour, the badge, one line, the count. No panels, no rays, no stickers */
+.bcard{background:var(--ca)!important;border-width:3px!important;box-shadow:0 30px 60px rgba(23,19,15,.35)!important;border-radius:32px!important}
+.bcard::before,.bc-art .sp{display:none!important}
+.bc-art{background:none!important;border:0!important;top:9%!important;height:62%!important;left:0!important;right:0!important}
+.bc-art img{width:80%!important;top:50%!important;animation:none!important;filter:drop-shadow(0 18px 18px rgba(0,0,0,.28))!important}
+.bc-chip{left:10%!important;right:10%!important;top:73%!important;background:none!important;border:0!important;box-shadow:none!important;rotate:none!important;padding:0!important;text-align:center;color:#fff;font:400 7.4cqw/1.15 "Bagel Fat One",sans-serif!important}
+.bc-foot{left:0!important;right:0!important;bottom:6%!important;height:auto!important;justify-content:center}
+.bc-mine{flex:none!important;height:auto!important;background:none!important;border:0!important;box-shadow:none!important;color:#fff!important;font:700 3.8cqw/1 Figtree!important;opacity:.85}
+.bdlg>.bc-nav{position:fixed;z-index:3;top:50%;translate:0 -50%;width:48px;height:48px;font-size:26px;background:rgba(255,255,255,.95);border-width:0;box-shadow:none}
+.bc-x{border:0!important;box-shadow:none!important;background:rgba(255,255,255,.25)!important;color:#fff!important;width:10cqw!important;height:10cqw!important;top:4%!important;right:4%!important}
+#bcPrev{left:max(16px,calc(50vw - 300px))}#bcNext{right:max(16px,calc(50vw - 300px))}
+@media (max-width:700px){#bcPrev,#bcNext{top:auto;bottom:24px;translate:none}#bcPrev{left:calc(50% - 64px)}#bcNext{right:calc(50% - 64px)}.bc-n{display:none}}
+
+/* card v3 (boss 4 Nov): never crop the badge, Nunito line, a slow drifting pattern, a holo sheen that follows the pointer, the whole card tilts */
+.bdlg{perspective:1200px}
+.bwrap{transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.bc-art{overflow:visible!important;transform:translateZ(0)}
+.bcard{overflow:visible!important}
+.bcard::before{display:block!important;content:""!important;position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:.16;
+  background-image:radial-gradient(circle,#fff 0 2.2px,transparent 2.6px),radial-gradient(circle,#fff 0 1.4px,transparent 1.8px)!important;background-size:34px 34px,34px 34px;background-position:0 0,17px 17px;animation:bcDrift 14s linear infinite}
+@keyframes bcDrift{to{background-position:68px 68px,85px 85px}}
+.bc-art img{transition:translate .5s cubic-bezier(.2,.8,.2,1)}
+.bc-art .holo{position:absolute;left:50%;top:50%;width:80%;aspect-ratio:1;translate:-50% -50%;pointer-events:none;mix-blend-mode:color-dodge;opacity:.55;
+  -webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;transition:translate .5s cubic-bezier(.2,.8,.2,1);
+  background:linear-gradient(calc(var(--hx,.5)*90deg + 100deg),transparent 25%,rgba(255,120,220,.55) 38%,rgba(120,220,255,.6) 46%,rgba(255,250,170,.65) 52%,rgba(140,255,190,.5) 58%,transparent 72%);background-size:220% 220%;background-position:calc(var(--hx,.5)*100%) calc(var(--hy,.5)*100%)}
+.bc-chip{font:900 6.6cqw/1.15 Nunito,sans-serif!important;letter-spacing:-.01em}
+.bc-mine{font:800 3.9cqw/1 Nunito,sans-serif!important}
+.bc-burst{position:absolute;left:50%;top:40%;width:0;height:0;pointer-events:none;z-index:5}
+.bc-burst b{position:absolute;left:0;top:0;width:10px;height:14px;border-radius:3px;background:var(--c);animation:bcPop .9s cubic-bezier(.15,.7,.3,1) forwards}
+@keyframes bcPop{0%{transform:translate(0,0) rotate(0) scale(.4);opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1);opacity:0}}
+@media (prefers-reduced-motion:reduce){.bcard::before{animation:none}}
+
+/* page pattern (boss 4 Nov): the badge club's own pink stripes from the main site, drifting slowly */
+/* perf: the stripes sit on a fixed layer one tile wider than the screen and slide with transform, so the browser moves a texture
+   instead of repainting the whole page every frame (same look: the tile repeats every 130.11px, so the loop is seamless) */
+body{background:#F9409A}
+body::before{content:"";position:fixed;top:0;bottom:0;min-height:100lvh;left:-130.11px;right:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(-45deg,#F9409A 0 46px,#F4338F 46px 92px);background-size:130.11px 130.11px;animation:pgDrift 6s linear infinite;will-change:transform}
+@keyframes pgDrift{to{transform:translateX(130.11px)}}
+@media (prefers-reduced-motion:reduce){body::before{animation:none}}
+
+/* card v4 (boss 4 Nov): the site's retro sunburst turning slowly behind the badge instead of dots; the badge a little smaller so the card breathes */
+.bcard::before{display:none!important}
+.bc-bg{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
+.bc-bg::before{content:"";position:absolute;left:50%;top:40%;width:260%;aspect-ratio:1;translate:-50% -50%;
+  background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.06) 0 7.5deg,transparent 7.5deg 15deg);animation:bcSpin 60s linear infinite}
+.bc-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,transparent 30%,color-mix(in srgb,var(--ca) 70%,transparent) 75%)}
+@keyframes bcSpin{to{rotate:360deg}}
+.bc-art img,.bc-art .holo{width:64%!important}
+.bc-art{top:12%!important;height:56%!important}
+.bc-chip{top:71%!important;font-size:5.6cqw!important}
+@media (prefers-reduced-motion:reduce){.bc-bg::before{animation:none}}
+
+/* the card's back face for the flip: the badge colour with fine stripes; every front layer hides when turned away */
+.bcard{transform-style:preserve-3d}
+.bcard>*:not(.bc-back){backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.bc-back{position:absolute;inset:0;border-radius:inherit;transform:rotateX(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--ca) repeating-linear-gradient(45deg,rgba(255,255,255,.12) 0 6px,transparent 6px 14px);display:grid;place-items:center}
+.bc-back b{font:400 9cqw/1 "Bagel Fat One",sans-serif;color:#fff;-webkit-text-stroke:.07em #17130F;paint-order:stroke fill}
+
+/* text (boss 4 Nov): one Nunito heading, then a short Inter paragraph */
+.bc-chip{top:66%!important;text-align:left!important;left:9%!important;right:9%!important;font:900 8.4cqw/1.1 Nunito,sans-serif!important}
+.bc-body{position:absolute;left:9%;right:9%;top:calc(66% + 9cqw);margin:0;color:rgba(255,255,255,.88);font:400 4.6cqw/1.45 Inter,system-ui,sans-serif;text-wrap:pretty}
+.bc-art{top:7%!important;height:56%!important}
+
+/* card turn perf (boss 4 Nov "lagging"): the spinning rays get their own GPU layer so the card is not repainted every frame,
+   the card is promoted once, and the holo sheen + ray spin rest while the card is turning */
+.bc-bg::before{will-change:transform}
+.bcard{will-change:transform}
+#bcImg{will-change:transform}
+.bcard.turning .holo{opacity:0!important}
+.bcard.turning .bc-bg::before{animation-play-state:paused}
+.bdlg:not(.open) .bc-bg::before{animation-play-state:paused} /* perf: the rays rest while the card is closed */
+/* perf: the card colour change was a .45s background transition that repainted the whole card every frame of the turn.
+   Now the card takes the new colour at once and a flat layer in the old colour fades out over it (same .45s ease, same blend) */
+.bcard{transition:none}
+.bc-fade{position:absolute;inset:0;border-radius:29px;pointer-events:none;opacity:0}
+/* perf: the backdrop gets its own layer, so its colour change repaints one flat rect instead of the page under it */
+.bdlg .bk{will-change:opacity}
+
+#bcSize{display:none!important}
+.bc-txt{position:absolute;left:9%;right:9%;top:auto;bottom:12%;display:flex;flex-direction:column;gap:2.4cqw;backface-visibility:hidden}
+.bc-txt{align-items:center;text-align:center}.bc-txt .bc-chip,.bc-txt .bc-body{text-align:center!important;text-wrap:balance;position:static!important;left:auto!important;right:auto!important;top:auto!important;margin:0!important} /* club count removed (boss 4 Nov) */
+.pi i{display:none} /* the shine band washed every badge out (boss 4 Nov) */
+@media (max-width:700px){.bgrid{grid-template-columns:repeat(3,1fr);gap:8px}.clubcard{grid-template-columns:1fr;text-align:center}.clubcard img{width:180px;margin:0 auto}.ccbar{margin:12px auto 8px}}
+
+/* layout v2 (boss 5 Nov, "pinned by hand" on night blue dots): a 5 by 5 block, every pin at its own small tilt, a few a touch bigger or smaller; title left, line right */
+body{background:#1C2A78}
+body::before{left:-136px!important;background:radial-gradient(circle,#2E3F9E 0 2.5px,transparent 3px) 0 0/34px 34px!important;animation:none!important;will-change:auto!important} /* still dots (boss 5 Nov: no moving pattern) */
+@keyframes pgDrift2{to{transform:translateX(136px)}} /* 4 dot tiles, so the loop is seamless */
+.bhead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 32px;flex-wrap:wrap;margin:clamp(8px,2vw,24px) 0 clamp(24px,3.5vw,48px)}
+.bhead h1{margin:0}
+.meet .bhead .intro{margin:0 0 .6em;color:#fff;font-weight:600}
+.bgrid{grid-template-columns:repeat(5,1fr)!important;gap:clamp(14px,2.4vw,36px) clamp(10px,3vw,48px)!important}
+.bpick{padding:0!important;rotate:var(--r,0deg)}
+.bpick:nth-child(10n+1){--r:-5deg}.bpick:nth-child(10n+2){--r:3deg}.bpick:nth-child(10n+3){--r:-2deg}.bpick:nth-child(10n+4){--r:6deg}.bpick:nth-child(10n+5){--r:-4deg}
+.bpick:nth-child(10n+6){--r:2deg}.bpick:nth-child(10n+7){--r:-6deg}.bpick:nth-child(10n+8){--r:4deg}.bpick:nth-child(10n+9){--r:-1deg}.bpick:nth-child(10n){--r:5deg}
+.bpick:nth-child(4n+2) .pi{scale:1.08}.bpick:nth-child(6n+5) .pi{scale:.94}
+.bpick:focus-visible{outline-color:#fff!important}
+@media (max-width:700px){.bgrid{grid-template-columns:repeat(3,1fr)!important;gap:14px 10px!important}.bgrid>.bpick:last-child{grid-column:2}.bhead{flex-direction:column;align-items:flex-start;gap:8px}}
+
+/* background (boss 5 Nov): the brand-asset section's wavy checker from the home page, faint white over night blue; the dots are off */
+body::before{display:none!important}
+#ckbg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:block}
+</style>
+</head>
+<body>
+<canvas id="ckbg" aria-hidden="true"></canvas>
+<nav><a href="index.html" aria-label="Ente Rewind"><img src="img/wordmark.svg" alt="ente" style="height:28px;width:auto"></a><a class="navlink" href="index.html#club">Back to Rewind</a></nav>
+<main class="meet" id="club"><div class="wrap">
+  <div class="bhead"><h1 class="sticker">Badge club</h1>
+  <p class="intro">Tap a badge to see its card.</p></div>
+  <div class="bgrid" role="group" aria-label="Pick the badge you got">
+      <button class="bpick" type="button" data-b="sun_chaser" data-d="Golden hour is the only hour." style="--m:url(img/badges/sun_chaser.webp)"><span class="pi"><img src="img/badges/sun_chaser.webp" width="440" height="440" alt="" loading="lazy"><i></i></span><span class="bn">Sun Chaser</span></button>
+      <button class="bpick" type="button" data-b="night_owl" data-d="The camera comes out after dark." style="--m:url(img/badges/night_owl.webp)"><span class="pi"><img src="img/badges/night_owl.webp" width="440" height="440" alt="" loading="lazy"><i></i></span><span class="bn">Night Owl</span></button>
+      <button class="bpick" type="button" data-b="weekend_star" data-d="Saturdays do the heavy lifting." style="--m:url(img/badges/weekend_star.webp)"><span class="pi"><img src="img/badges/weekend_star.webp" width="440" height="440" alt="" loading="lazy"><i></i></span><span class="bn">Weekend Star</span></button>
+      <button class="bpick" type="button" data-b="pawparazzi" data-d="Your pets have a fan club." style="--m:url(img/badges/pawparazzi.webp)"><span class="pi"><img src="img/badges/pawparazzi.webp" width="440" height="440" alt="" loading="lazy"><i></i></span><span class="bn">Pawparazzi</span></button>
+      <button class="bpick" type="button" data-b="foodie" data-d="Every meal gets its moment." style="--m:url(img/badges/foodie.webp)"><span class="pi"><img src="img/badges/foodie.webp" width="440" height="440" alt="" loading="lazy"><i></i></span><span class="bn">Foodie</span></button>
+      <button class="bpick" type="button" data-b="main_character" data-d="Front and centre, every time." style="--m:url(img/badges/main_character.webp)"><span class="pi"><img src="img/badges/main_character.webp" width="440" height="440" alt="" loading="lazy"><i></i></span><span class="bn">Main Character</span></button>
+      <button class="bpick" type="button" data-b="always_rolling" data-d="More video than photo." style="--m:url(img/badges/always_rolling.webp)"><span class="pi"><img src="img/badges/always_rolling.webp" width="440" height="440" alt="" loading="lazy"><i></i></span><span class="bn">Always Rolling</span></button>
+      <button class="bpick" type="button" data-b="art_lover" data-d="Galleries, murals and museum walls." style="--m:url(img/badges/art_lover.webp)"><span class="pi"><img src="img/badges/art_lover.webp" width="440" height="440" alt="" loading="lazy"><i></i></span><span class="bn">Art Lover</span></button>
+      <button class="bpick" type="button" data-b="building_buff" data-d="You look up when you walk." style="--m:url(img/badges/building_buff.webp)"><span class="pi"><img src="img/badges/building_buff.webp" width="440" height="440" alt="" loading="lazy"><i></i></span><span class="bn">Building Buff</span></button>
+      <button class="bpick" type="button" data-b="consistency_champ" data-d="Photos almost every day." style="--m:url(img/badges/consistency_champ.webp)"><span class="pi"><img src="img/badges/consistency_champ.webp" width="440" height="440" alt="" loading="lazy"><i></i></span><span class="bn">Consistency Champ</span></button>
+      <button class="bpick" type="button" data-b="early_bird" data-d="Sunrise shots while everyone sleeps." style="--m:url(img/badges/early_bird.webp)"><span class="pi"><img src="img/badges/early_bird.webp" width="440" height="440" alt="" loading="lazy"><i></i></span><span class="bn">Early Bird</span></button>
+      <button class="bpick" type="button" data-b="event_hopper" data-d="Every big night out." style="--m:url(img/badges/event_hopper.webp)"><span class="pi"><img src="img/badges/event_hopper.webp" width="440" height="440" alt="" loading="lazy"><i></i></span><span class="bn">Event Hopper</span></button>
+      <button class="bpick" type="button" data-b="fit_check" data-d="The mirror selfie, perfected." style="--m:url(img/badges/fit_check.webp)"><span class="pi"><img src="img/badges/fit_check.webp" width="440" height="440" alt="" loading="lazy"><i></i></span><span class="bn">Fit Check</span></button>
+      <button class="bpick" type="button" data-b="full_throttle" data-d="Matches, runs and the gym." style="--m:url(img/badges/full_throttle.webp)"><span class="pi"><img src="img/badges/full_throttle.webp" width="440" height="440" alt="" loading="lazy"><i></i></span><span class="bn">Full Throttle</span></button>
+      <button class="bpick" type="button" data-b="guest_star" data-d="You show up in other people's photos." style="--m:url(img/badges/guest_star.webp)"><span class="pi"><img src="img/badges/guest_star.webp" width="440" height="440" alt="" loading="lazy"><i></i></span><span class="bn">Guest Star</span></button>
+      <button class="bpick" type="button" data-b="happy_snapper" data-d="Lots of photos, all of them happy." style="--m:url(img/badges/happy_snapper.webp)"><span class="pi"><img src="img/badges/happy_snapper.webp" width="440" height="440" alt="" loading="lazy"><i></i></span><span class="bn">Happy Snapper</span></button>
+      <button class="bpick" type="button" data-b="hobby_hopper" data-d="A new hobby every month." style="--m:url(img/badges/hobby_hopper.webp)"><span class="pi"><img src="img/badges/hobby_hopper.webp" width="440" height="440" alt="" loading="lazy"><i></i></span><span class="bn">Hobby Hopper</span></button>
+      <button class="bpick" type="button" data-b="indoor_kid" data-d="Home is the best location." style="--m:url(img/badges/indoor_kid.webp)"><span class="pi"><img src="img/badges/indoor_kid.webp" width="440" height="440" alt="" loading="lazy"><i></i></span><span class="bn">Indoor Kid</span></button>
+      <button class="bpick" type="button" data-b="limited_edition" data-d="Few photos, every one a keeper." style="--m:url(img/badges/limited_edition.webp)"><span class="pi"><img src="img/badges/limited_edition.webp" width="440" height="440" alt="" loading="lazy"><i></i></span><span class="bn">Limited Edition</span></button>
+      <button class="bpick" type="button" data-b="mixed_bag" data-d="A little bit of everything." style="--m:url(img/badges/mixed_bag.webp)"><span class="pi"><img src="img/badges/mixed_bag.webp" width="440" height="440" alt="" loading="lazy"><i></i></span><span class="bn">Mixed Bag</span></button>
+      <button class="bpick" type="button" data-b="opening_credits" data-d="Your first year with Ente." style="--m:url(img/badges/opening_credits.webp)"><span class="pi"><img src="img/badges/opening_credits.webp" width="440" height="440" alt="" loading="lazy"><i></i></span><span class="bn">Opening Credits</span></button>
+      <button class="bpick" type="button" data-b="out_of_office" data-d="Passport stamps and plane windows." style="--m:url(img/badges/out_of_office.webp)"><span class="pi"><img src="img/badges/out_of_office.webp" width="440" height="440" alt="" loading="lazy"><i></i></span><span class="bn">Out Of Office</span></button>
+      <button class="bpick" type="button" data-b="plant_parent" data-d="Every leaf, documented." style="--m:url(img/badges/plant_parent.webp)"><span class="pi"><img src="img/badges/plant_parent.webp" width="440" height="440" alt="" loading="lazy"><i></i></span><span class="bn">Plant Parent</span></button>
+      <button class="bpick" type="button" data-b="screenshot_collector" data-d="More screenshots than photos." style="--m:url(img/badges/screenshot_collector.webp)"><span class="pi"><img src="img/badges/screenshot_collector.webp" width="440" height="440" alt="" loading="lazy"><i></i></span><span class="bn">Screenshot Collector</span></button>
+      <button class="bpick" type="button" data-b="unpaid_photographer" data-d="Everyone else's photographer." style="--m:url(img/badges/unpaid_photographer.webp)"><span class="pi"><img src="img/badges/unpaid_photographer.webp" width="440" height="440" alt="" loading="lazy"><i></i></span><span class="bn">Unpaid Photographer</span></button>
+    </div>
+  </div>
+</main>
+<div class="bdlg" id="bdlg" role="dialog" aria-modal="true" aria-labelledby="bcChip"><div class="bk" data-close></div>
+  <div class="bwrap"><article class="bcard" id="bcard"><div class="bc-back" aria-hidden="true"><b>Rewind</b></div><div class="bc-fade" id="bcFade"></div><div class="bc-bg"></div>
+    <div class="bc-txt"><p class="bc-chip" id="bcChip"></p><p class="bc-body" id="bcBody"></p></div><button class="bc-x" type="button" data-close aria-label="Close">&times;</button>
+    <div class="bc-art"><img id="bcImg" alt="" width="440" height="440"><i class="holo" id="bcHolo"></i><span class="sp" style="left:9%;top:12%"></span><span class="sp" style="right:10%;top:20%;animation-delay:-.8s"></span><span class="sp" style="left:14%;bottom:14%;animation-delay:-1.6s"></span></div>
+    <div class="bc-foot"><button class="bc-nav" type="button" id="bcPrev" aria-label="Previous badge">&lsaquo;</button><p class="bc-mine" id="bcSize"></p><button class="bc-nav" type="button" id="bcNext" aria-label="Next badge">&rsaquo;</button></div>
+  </article><p class="bc-n" id="bcN"></p></div>
+</div>
+<script>
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+// badge club: one anonymous +1 per browser, counts only
+const COUNT_API=''; // set to the deployed counter URL; empty = sample numbers
+const club=document.querySelector('.bgrid');
+const SAMPLE={sun_chaser:1840,night_owl:2210,weekend_star:1650,pawparazzi:1320,foodie:1190,main_character:880,always_rolling:640,art_lover:410,building_buff:520,consistency_champ:230,early_bird:470,event_hopper:760,fit_check:690,full_throttle:580,guest_star:350,happy_snapper:1460,hobby_hopper:300,indoor_kid:1030,limited_edition:120,mixed_bag:950,opening_credits:810,out_of_office:1270,plant_parent:390,screenshot_collector:1580,unpaid_photographer:720};
+async function counts(pick){
+  if(!COUNT_API){const c={...SAMPLE};if(pick)c[pick]++;return c}
+  try{const r=await fetch(COUNT_API+(pick?'/pick/'+pick:'/counts'),{method:pick?'POST':'GET'});return await r.json()}catch(e){return {...SAMPLE}}
+}
+const store={get(){try{return localStorage.getItem('rewindBadge')}catch(e){return null}},set(v){try{v?localStorage.setItem('rewindBadge',v):localStorage.removeItem('rewindBadge')}catch(e){}}};
+function show(){} // the old in-page club panel is gone (boss 4 Nov); the badge card shows the club size
+
+
+// badge card data: card colours, where it shows up in your photos, and Ducky's signature move
+const BD={sun_chaser:['#F2552B','#FFB13B','Sunsets and skies on fire','Golden hour sprint'],night_owl:['#1C2A78','#5B7BE8','Streetlights and late dinners','Long exposure'],weekend_star:['#F40770','#FFC93B','Saturdays and road trips','Weekend stretch'],
+pawparazzi:['#1E8FE8','#7FD3FF','The dog, the cat, the dog again','Treat-in-hand shot'],foodie:['#E3261C','#FF9A3B','Plates before the first bite','Camera eats first'],main_character:['#6434A1','#E0453F','The middle of every frame','Spotlight stance'],
+always_rolling:['#0F5A6E','#F2B640','Clips, clips and more clips','Never hits stop'],art_lover:['#E33E14','#2E8BE6','Galleries and painted walls','Museum lean'],building_buff:['#1F4FA8','#E05A2A','Towers, arches and old doors','Look up'],
+consistency_champ:['#028690','#7ED6C9','Every single day','The daily snap'],early_bird:['#F57D57','#7EC46B','Sunrise and first coffee','Up before the alarm'],event_hopper:['#E8217A','#2B8FE6','Gigs, parties and confetti','Flash on'],
+fit_check:['#B163D6','#FF8AB0','Mirrors, every outfit','The mirror pose'],full_throttle:['#E2550F','#FFC23B','Pitches, tracks and the gym','Mid-jump'],guest_star:['#1E3F94','#E2A63B',"Other people's albums",'Surprise cameo'],
+happy_snapper:['#F52B85','#FF9AC4','Big smiles, all year','Say cheese'],hobby_hopper:['#04B8C4','#A3E66B','A new hobby every month','Try everything once'],indoor_kid:['#D74A27','#3E9A57','The sofa and the window seat','Blanket fort'],
+limited_edition:['#1748AE','#E23B3B','A few photos, all keepers','One take only'],mixed_bag:['#ED4A1A','#FFB13B','A bit of everything','Shuffle mode'],opening_credits:['#B7020F','#F2B640','Your first year with Ente','Roll the credits'],
+out_of_office:['#16A6E0','#FF8A3B','Airports and plane windows','Window seat'],plant_parent:['#2E9A3E','#F28DB5','Leaves, pots and new sprouts','Watering day'],screenshot_collector:['#5E1FC2','#3FB2FF','Chats, memes and receipts','Power + volume'],
+unpaid_photographer:['#F25242','#FFC0A8',"Everyone's best photos but yours",'Hold my bag']};
+const CARDTXT={"sun_chaser": ["Golden hour, always.", "Sunsets filled your year."], "night_owl": ["After dark.", "Your camera woke up at night."], "weekend_star": ["Weekend mode.", "Saturdays did the heavy lifting."], "pawparazzi": ["Pet paparazzi.", "Your pets ran the camera roll."], "foodie": ["Food first.", "Every plate got a photo."], "main_character": ["Front and centre.", "You starred in your own year."], "always_rolling": ["Always rolling.", "More video than photo."], "art_lover": ["Art everywhere.", "Galleries, murals and museum walls."], "building_buff": ["Look up.", "Towers, arches and old doors."], "consistency_champ": ["Every single day.", "A photo almost daily."], "early_bird": ["Up early.", "Sunrise shots and first coffee."], "event_hopper": ["Big nights.", "Gigs, parties and confetti."], "fit_check": ["Fit check.", "The mirror knows you well."], "full_throttle": ["Full speed.", "Matches, runs and the gym."], "guest_star": ["Guest star.", "You live in other people's albums."], "happy_snapper": ["All smiles.", "Lots of photos, all happy."], "hobby_hopper": ["New hobby, who dis.", "Something new every month."], "indoor_kid": ["Home sweet home.", "Home was the best location."], "limited_edition": ["Few but good.", "Every shot a keeper."], "mixed_bag": ["A bit of everything.", "No single theme won."], "opening_credits": ["Welcome in.", "Your first year with Ente."], "out_of_office": ["Out of office.", "Airports and window seats."], "plant_parent": ["Plant parent.", "Every leaf, documented."], "screenshot_collector": ["Screenshot saved.", "More screenshots than photos."], "unpaid_photographer": ["Group photographer.", "Everyone's best photos, by you."]}; // short heading + one short line per badge (boss 4 Nov: shorter)
+const dlg=document.getElementById('bdlg'),bcard=document.getElementById('bcard'),picks=[...club.querySelectorAll('.bpick')];let cur=-1,cnt=null;
+async function fill(i,dir){cur=(i+picks.length)%picks.length;const b=picks[cur],n=b.dataset.b,d=BD[n];
+  if(!cnt)cnt=await counts(null);
+  const set=()=>{const was=getComputedStyle(bcard).getPropertyValue('--ca').trim(),fd=document.getElementById('bcFade');
+    if(was&&was.toLowerCase()!==d[0].toLowerCase()){fd.style.background=was;fd.getAnimations().forEach(a=>a.cancel());fd.animate([{opacity:1},{opacity:0}],{duration:450,easing:'ease'})} // the old colour fades off the card
+    bcard.style.setProperty('--ca',d[0]);bcard.style.setProperty('--cb',d[1]);dlg.style.setProperty('--ca',d[0]);
+    document.getElementById('bcImg').src=`img/badges/${n}.webp`;document.getElementById('bcHolo').style.setProperty('--m',`url(img/badges/${n}.webp)`);document.getElementById('bcImg').alt=b.querySelector('.bn').textContent+' badge';
+    document.getElementById('bcChip').textContent=(CARDTXT[n]||[b.dataset.d])[0];document.getElementById('bcBody').textContent=(CARDTXT[n]||[,''])[1];
+    const c=(cnt[n]||0);document.getElementById('bcSize').textContent=`${c.toLocaleString()} in this club`;
+    document.getElementById('bcN').textContent=`${cur+1} / ${picks.length}`};
+  if(!dir||reduce){set();return}
+  bcard.classList.add('turning');const h1=bcard.animate([{transform:'rotateY(0)'},{transform:`rotateY(${-dir*90}deg)`}],{duration:260,easing:'cubic-bezier(.33,0,1,1)',fill:'forwards'});h1.onfinish=async()=>{set();try{await document.getElementById('bcImg').decode()}catch(e){} // the first half holds edge-on (fill) until the new badge is decoded, so the old card never snaps back for a frame
+    bcard.animate([{transform:`rotateY(${dir*90}deg)`},{transform:'rotateY(0)'}],{duration:300,easing:'cubic-bezier(0,0,.67,1)'}).onfinish=()=>bcard.classList.remove('turning');h1.cancel();popBadge(false)}}
+
+// the badge springs up when a card lands; on open it also throws a little confetti in the card's colours
+function popBadge(big){if(reduce)return;const im=document.getElementById('bcImg');
+  im.animate([{scale:.92},{scale:1}],{duration:420,easing:'cubic-bezier(.33,0,.67,1)',fill:'backwards'}); // one soft spring, no snap
+  if(!big)return;const bu=document.createElement('div');bu.className='bc-burst';const cs=[getComputedStyle(bcard).getPropertyValue('--cb'),'#fff','#FFD43B','#17130F'];
+  for(let k=0;k<22;k++){const e=document.createElement('b'),a=k/22*6.283+Math.random()*.3,r=120+Math.random()*90;e.style.cssText=`--c:${cs[k%4]};--x:${(Math.cos(a)*r).toFixed(0)}px;--y:${(Math.sin(a)*r).toFixed(0)}px;--r:${(Math.random()*540-270).toFixed(0)}deg;animation-delay:${(.3+Math.random()*.08).toFixed(2)}s`;bu.appendChild(e)}
+  bcard.appendChild(bu);setTimeout(()=>bu.remove(),1500)}
+// the whole card tilts toward the pointer; the badge floats a layer above it and the holo sheen slides across
+{const bw=document.querySelector('.bdlg .bwrap'),im=document.getElementById('bcImg'),ho=document.getElementById('bcHolo');
+ // perf: pointer moves are batched to one update per frame, and the sheen position is set on the sheen layer only, so a move restyles one element, not the whole card
+ let pe=null,raf=0;
+ const tilt=()=>{raf=0;const e=pe;if(!e)return;const r=bcard.getBoundingClientRect(),x=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),y=Math.max(0,Math.min(1,(e.clientY-r.top)/r.height));
+   bw.style.transform=`rotateY(${((x-.5)*16).toFixed(2)}deg) rotateX(${((.5-y)*12).toFixed(2)}deg)`;
+   const px=((x-.5)*14).toFixed(1)+'px',py=((y-.5)*12).toFixed(1)+'px';im.style.translate=`calc(-50% + ${px}) calc(-50% + ${py})`;ho.style.translate=im.style.translate;
+   ho.style.setProperty('--hx',x.toFixed(3));ho.style.setProperty('--hy',y.toFixed(3))};
+ dlg.addEventListener('pointermove',e=>{if(reduce||e.pointerType==='touch'||bcard.classList.contains('turning'))return;pe=e;if(!raf)raf=requestAnimationFrame(tilt)},{passive:true});
+ dlg.addEventListener('pointerleave',()=>{pe=null;bw.style.transform='';im.style.translate='';ho.style.translate=''});
+ // phones: tilt with the device instead
+ addEventListener('deviceorientation',e=>{if(reduce||!dlg.classList.contains('open')||e.gamma==null)return;const x=Math.max(-1,Math.min(1,e.gamma/25)),y=Math.max(-1,Math.min(1,(e.beta-40)/25));
+   bw.style.transform=`rotateY(${(x*8).toFixed(2)}deg) rotateX(${(-y*6).toFixed(2)}deg)`;ho.style.setProperty('--hx',((x+1)/2).toFixed(3));ho.style.setProperty('--hy',((y+1)/2).toFixed(3))},{passive:true})}
+dlg.append(document.getElementById('bcPrev'),document.getElementById('bcNext')); // the arrows live on the dialog, not inside the tilting card, so they stay put
+picks.forEach(b=>{const i=new Image();i.src=`img/badges/${b.dataset.b}.webp`;i.decode&&i.decode().catch(()=>{})});
+let lastBtn=null;
+// open (boss 4 Nov: the old flip-and-confetti intro was bad): the pin you tapped lifts out of the grid and flies into the card,
+// while the card itself rises softly behind it and the rays fan in. One continuous move, no flips, no confetti
+const EZ='cubic-bezier(.22,1,.36,1)';
+function flyPin(from,to,back){const im=document.getElementById('bcImg'),r0=from.getBoundingClientRect(),r1=to.getBoundingClientRect();
+  const g=document.createElement('img');g.src=im.src;g.alt='';g.style.cssText=`position:fixed;z-index:60;pointer-events:none;left:${r1.left}px;top:${r1.top}px;width:${r1.width}px;height:${r1.height}px;filter:drop-shadow(0 18px 18px rgba(0,0,0,.3))`;
+  document.body.appendChild(g);const dx=r0.left+r0.width/2-(r1.left+r1.width/2),dy=r0.top+r0.height/2-(r1.top+r1.height/2),k=r0.width/r1.width;
+  const kf=[{transform:`translate(${dx}px,${dy}px) scale(${k})`},{transform:`translate(${dx*.35}px,${dy*.35-40}px) scale(${(k+1)/2*1.04}) rotate(${back?4:-6}deg)`,offset:.55},{transform:'none'}];
+  im.style.visibility='hidden';from.style.visibility='hidden';
+  const an=g.animate(back?kf.reverse():kf,{duration:back?380:620,easing:back?'cubic-bezier(.5,0,.75,0)':EZ});
+  an.onfinish=()=>{g.remove();im.style.visibility='';from.style.visibility=back?'':'hidden';if(!back)from.style.visibility=''};return an}
+// open / close = TUMBLE FLIP on X, boss values 4 Nov: open 600 ms, close 510 ms, backdrop 360 ms, easy ease (was: CARD FLIP (boss pick 4 Nov, "smoother, easy ease"): a small card back leaves the pin, travels to the centre and
+// turns over to the badge in one easy-eased move; closing turns it back and returns it to the pin
+const EASY='cubic-bezier(.33,0,.67,1)';
+// open/close (boss 5 Nov "not smooth"): the badge itself flies. The card is scaled and placed so its badge sits exactly on the pin
+// (same size, same tilt), fades in over the first beat while the pin hides under it, then grows to the middle. Closing is the same in reverse
+function pinGeo(i){const bw=document.querySelector('.bdlg .bwrap');bw.style.transition='none';bw.style.transform='';
+  const pi=picks[i].querySelector('img'),pr=pi.getBoundingClientRect(),c=bcard.getBoundingClientRect(),ci=document.getElementById('bcImg').getBoundingClientRect();
+  requestAnimationFrame(()=>bw.style.transition='');
+  const sc=parseFloat(getComputedStyle(picks[i].querySelector('.pi')).scale)||1,k=pi.offsetWidth*sc/ci.width,r=parseFloat(getComputedStyle(picks[i]).getPropertyValue('--r'))||0;
+  const cx=c.left+c.width/2,cy=c.top+c.height/2,ox=ci.left+ci.width/2-cx,oy=ci.top+ci.height/2-cy,rad=r*Math.PI/180,rx=ox*Math.cos(rad)-oy*Math.sin(rad),ry=ox*Math.sin(rad)+oy*Math.cos(rad);
+  return{t:`translate(${(pr.left+pr.width/2-cx-rx*k).toFixed(1)}px,${(pr.top+pr.height/2-cy-ry*k).toFixed(1)}px) rotate(${r}deg) scale(${k.toFixed(4)})`}}
+function openCard(i){lastBtn=picks[i];fill(i,0).then(()=>{dlg.classList.add('open');document.body.style.overflow='hidden';
+  if(!reduce){const g=pinGeo(i),D=600;
+    dlg.querySelector('.bk').animate([{opacity:0},{opacity:.86}],{duration:360,easing:EASY});
+    bcard.animate([{transform:g.t,opacity:0},{opacity:1,offset:.16},{transform:'none',opacity:1}],{duration:D,easing:EASY});
+    setTimeout(()=>picks[i].style.visibility='hidden',D*.14);bcard.getAnimations()[0].onfinish=()=>{picks[i].style.visibility=''}}
+  dlg.querySelector('.bc-x').focus({preventScroll:true})})}
+function closeCard(){if(!dlg.classList.contains('open'))return;const i=cur;
+  const done=()=>{dlg.classList.remove('open');document.body.style.overflow='';picks[i].style.visibility='';lastBtn&&lastBtn.focus({preventScroll:true})};
+  if(reduce){done();return}
+  picks[i].scrollIntoView({block:'nearest'});const g=pinGeo(i),D=510;picks[i].style.visibility='hidden';
+  dlg.querySelector('.bk').animate([{opacity:.86},{opacity:0}],{duration:360,easing:EASY,fill:'forwards'});
+  setTimeout(()=>picks[i].style.visibility='',D*.86);
+  bcard.animate([{transform:'none',opacity:1},{opacity:1,offset:.84},{transform:g.t,opacity:0}],{duration:D,easing:EASY,fill:'forwards'}).onfinish=()=>{done();bcard.getAnimations().forEach(x=>x.cancel());dlg.querySelector('.bk').getAnimations().forEach(x=>x.cancel())}}
+club.addEventListener('click',e=>{const b=e.target.closest('.bpick');if(b)openCard(picks.indexOf(b))},true);
+dlg.addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeCard()});
+document.getElementById('bcPrev').onclick=()=>fill(cur-1,-1);document.getElementById('bcNext').onclick=()=>fill(cur+1,1);
+addEventListener('keydown',e=>{if(!dlg.classList.contains('open'))return;if(e.key==='Escape')closeCard();if(e.key==='ArrowRight')fill(cur+1,1);if(e.key==='ArrowLeft')fill(cur-1,-1)});
+{let sx=null;bcard.addEventListener('pointerdown',e=>{sx=e.clientX});bcard.addEventListener('pointerup',e=>{if(sx!==null&&Math.abs(e.clientX-sx)>50)fill(cur+(e.clientX<sx?1:-1),e.clientX<sx?1:-1);sx=null})}
+
+
+
+</script>
+<script>
+// the home page's brand-asset checker (same shader maths): it drifts in slow waves and bulges a little toward the pointer. Two night blues, the same checker as the picked swatch
+(()=>{const cv=document.getElementById('ckbg'),gl=cv.getContext('webgl',{premultipliedAlpha:true,alpha:true,antialias:false});if(!gl)return;
+ const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,A=.09;
+ const fs=`precision highp float;uniform vec2 R;uniform float DPR,T,MX,MY,A;
+  float checker(vec2 q){float c=72.;vec2 m=vec2(MX*R.x,MY*R.y);vec2 n=(q-m)/R;float dd=exp(-dot(n,n)*5.);
+   vec2 u=q-vec2(sin(q.y*.006+T*.6)*34.+n.x*dd*150.,sin(q.x*.005+T*.5)*34.+n.y*dd*150.);vec2 g=floor(u/c);return mod(g.x+g.y,2.)<.5?1.:0.;}
+  void main(){vec2 q=vec2(gl_FragCoord.x/DPR,R.y-gl_FragCoord.y/DPR);gl_FragColor=vec4(mix(vec3(.110,.165,.471),vec3(.1175,.1725,.4865),checker(q)),1.);}`;
+ const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return o};
+ const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
+ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+ const U={};['R','DPR','T','MX','MY','A'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));gl.uniform1f(U.A,A);
+ let d=1;const size=()=>{d=Math.min(devicePixelRatio||1,1.5);cv.width=Math.round(innerWidth*d);cv.height=Math.round(innerHeight*d);gl.viewport(0,0,cv.width,cv.height);if(reduce)draw()};
+ let t=0,mx=.5,my=.5,tx=.5,ty=.5,last=0;addEventListener('pointermove',e=>{tx=e.clientX/innerWidth;ty=e.clientY/innerHeight},{passive:true});
+ function draw(){gl.uniform2f(U.R,innerWidth,innerHeight);gl.uniform1f(U.DPR,d);gl.uniform1f(U.T,t);gl.uniform1f(U.MX,mx);gl.uniform1f(U.MY,my);gl.drawArrays(gl.TRIANGLES,0,3)}
+ function frame(now){const dt=Math.min(.05,(now-(last||now))/1000);last=now;if(!document.hidden&&!document.querySelector('.bdlg.open')){t+=dt;const f=1-Math.exp(-8*dt);mx+=(tx-mx)*f;my+=(ty-my)*f;draw()}requestAnimationFrame(frame)}
+ addEventListener('resize',size);size();if(reduce)draw();else requestAnimationFrame(frame)})();
+</script>
+</body>
+</html>
