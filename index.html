@@ -32,7 +32,7 @@ var LITE=(function(){try{var q=new URLSearchParams(location.search).get('lite');
 var PHDUCK=(function(){try{var q=new URLSearchParams(location.search),p=q.get('phduck');if(p==='1')return true;return false /* 29 Nov: phones run the real Rive Duckies too; ?phduck=1 still forces the SVG one */}catch(e){return false}})(),DLITE=LITE||PHDUCK; /* DLITE: the Duckies are the SVG ones */ if(!DLITE)document.write('<link rel="preload" href="vendor/rive.js" as="script">');
 if(PHDUCK)document.documentElement.classList.add('phduck');
 if(DLITE){if(LITE)document.documentElement.classList.add('lite');window.liteDuckReady=new Promise(function(r){var s=document.createElement('script');s.src='lite-ducky.js?v=1106';s.async=true;s.onload=s.onerror=function(){r()};document.head.appendChild(s)})} /* light mode Duckies: layered SVG moved by the compositor (lite-ducky.js, built from the Rive generators) */
-else if(!(/AppleWebKit/.test(navigator.userAgent)&&!/Chrome|Chromium|Edg|Android/.test(navigator.userAgent)))document.write('<link rel="preload" href="vendor/rive.wasm" as="fetch" type="application/wasm" crossorigin><link rel="preload" href="img/hero-ducky.riv?v=1103" as="fetch" crossorigin><link rel="preload" href="img/login-ducky.riv" as="fetch" crossorigin>'); /* not in Safari/iOS: WebKit does not match these preloads to Rive's own fetch() and downloaded the 2.3 MB wasm twice */</script>
+else if(!(/AppleWebKit/.test(navigator.userAgent)&&!/Chrome|Chromium|Edg|Android/.test(navigator.userAgent)))document.write('<link rel="preload" href="vendor/rive.wasm" as="fetch" type="application/wasm" crossorigin><link rel="preload" href="img/hero-ducky.riv?v=1130" as="fetch" crossorigin><link rel="preload" href="img/login-ducky.riv" as="fetch" crossorigin>'); /* not in Safari/iOS: WebKit does not match these preloads to Rive's own fetch() and downloaded the 2.3 MB wasm twice */</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@500;600;700;800&family=Nunito:wght@800;900;1000&display=swap">
 <style>
 :root{
@@ -1532,7 +1532,7 @@ function startDucky(play=true){
   const c=document.getElementById('heroDuck');
   if(play)duckWant=true;
   if(!duckR){try{
-    duckR=new rive.Rive({src:'img/hero-ducky.riv?v=1103',canvas:c,artboard:'Ducky',stateMachines:'Ducky',autoplay:false,autoBind:true,
+    duckR=new rive.Rive({src:'img/hero-ducky.riv?v=1130',canvas:c,artboard:'Ducky',stateMachines:'Ducky',autoplay:false,autoBind:true,
       layout:new rive.Layout({fit:rive.Fit.Contain,alignment:rive.Alignment.BottomCenter}),
       onLoad(){duckR.resizeDrawingSurfaceToCanvas(duckDPR(c));rWarm(duckR,{artboard:'Ducky',stateMachines:'Ducky',autoplay:false,autoBind:true},()=>{duckVM=duckR.viewModelInstance;duckReady=true;duckReadyCb();if(duckWant)duckGo()})}});
     addEventListener('resize',()=>rvResize(duckR,c));
