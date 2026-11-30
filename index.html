@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head>
+<head><script>window.__GL=matchMedia("(pointer:coarse)").matches?.84:.91</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ente Rewind 2026</title>
@@ -250,7 +250,7 @@ body:has(.hero.intro)>nav{opacity:0}
 .ribL{display:none!important}
 #how{background-color:#08C225}
 /* privacy rays (boss 4 Nov): the site's retro sunburst, faint, turning slowly, centred exactly behind the Ducky (JS sets --rx/--ry) */
-#how .pkpin{overflow:hidden;--rx:30%;--ry:48%}
+#how .pkpin{overflow:hidden;--rx:30%;--ry:48%} #how .pkpin::before{--pi:inherit;--po:inherit;top:calc(var(--ry) + (1 - var(--pi,1))*28svh - var(--po,0)*36svh)!important} /* the spiral centre stays on the Ducky while he rises and lifts (boss 30 Nov) */ @media (max-width:760px){#how .pkpin::before{animation:none!important;will-change:auto!important}} /* phones: the 90 s spin was a 22 Mpx GPU layer for almost no visible motion; the rays stay, still */
 #how .pkpin::before{content:"";position:absolute;left:var(--rx);top:var(--ry);width:240vmax;aspect-ratio:1;translate:-50% -50%;background:repeating-conic-gradient(rgba(0,70,10,.07) 0 7.5deg,transparent 7.5deg 15deg);z-index:0;pointer-events:none;animation:pkRays 90s linear infinite;will-change:transform}
 @keyframes pkRays{to{rotate:360deg}}
 #how.rv-off .pkpin::before,#stage.rv-off #spRays{display:none} /* perf: off screen, so the giant layer is freed, not just paused */
@@ -262,7 +262,7 @@ body:has(.hero.intro)>nav{opacity:0}
 
 /* privacy holds for a full extra screen before the clouds come (boss 4 Nov): the section is two screens tall, its content pins */
 #how{min-height:250svh;overflow:clip!important;padding-block:0!important;justify-content:flex-start!important;align-items:stretch!important}
-#how .pkpin{position:sticky;top:0;height:100svh;display:grid;align-content:center;padding-block:clamp(48px,8dvh,96px) clamp(120px,18dvh,200px);box-sizing:border-box} /* Ducky, notes and the bottom clouds hold together as one screen */
+#how .pkpin{position:sticky;top:0;height:100svh;display:grid;align-content:center;padding-block:clamp(48px,8svh,96px) clamp(120px,18svh,200px);box-sizing:border-box} /* Ducky, notes and the bottom clouds hold together as one screen */
  /* paints its own green, so the page colour can turn pink under the bank without showing */
 .meet{height:200svh!important}
 /* medals hang on real ribbons drawn on a canvas; the section holds a full screen before the press kit waves come */
@@ -306,6 +306,7 @@ body:has(.hero.intro)>nav{opacity:0}
 svg.pk-duck{transform-origin:50% 96%;animation:dkBody 5s ease-in-out infinite}
 @keyframes dkBody{0%,72%,100%{transform:none}10%{transform:rotate(-1.6deg) scale(1.01,.99)}22%{transform:rotate(1.2deg) scale(.995,1.008)}34%{transform:rotate(-1.6deg) scale(1.01,.99)}46%{transform:rotate(1.2deg) scale(.995,1.008)}58%{transform:rotate(-.8deg)}}
 svg.pk-duck.hug{animation-play-state:paused}
+#how.rv-off .pk-duck,#how.rv-off .pk-duck *{animation-play-state:paused!important} /* his loops rest while the privacy section is off screen */
 @media (prefers-reduced-motion:reduce){svg.pk-duck{animation:none}}
 .meet .prow .pin .pi i{display:block!important;position:absolute;inset:0;pointer-events:none;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;
   background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.75) 50%,transparent 60%) no-repeat;background-size:300% 100%;background-position:130% 0;mix-blend-mode:screen} /* a shine that sweeps one medal at a time */
@@ -471,7 +472,7 @@ svg.pk-duck.hug{animation-play-state:paused}
 
 /* privacy: the blindfolded Ducky with his polaroid on the left, title + three stacked sticky notes on the right */
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.how{padding:clamp(48px,7dvh,88px) 0 clamp(150px,20dvh,220px)!important}
+.how{padding:clamp(48px,7svh,88px) 0 clamp(150px,20svh,220px)!important}
 .how .pk{position:relative;z-index:4;width:100%;max-width:1240px;margin:0 auto;padding:0 var(--gutter,48px);box-sizing:border-box;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(32px,5vw,88px)}
 .pk-duck{width:100%;max-width:min(520px,64dvh);height:auto;justify-self:end;display:block}
 .pk-side{display:flex;flex-direction:column;align-items:flex-start;gap:22px;max-width:520px}
@@ -687,7 +688,8 @@ footer{padding:32px 0;font-size:15px;font-weight:600;background:var(--yellow);bo
 /* section 2 keeps full opacity while the clouds fly over it (boss 3 Nov) */
 /* the pink cloud ground carries on below section 2, so scrolling early never shows the gallery's blue under it */
 .note .npin{box-shadow:0 100svh 0 #FFC6DE}
-.note.open,.note.open .npin{pointer-events:none}.note.open .npin{background:transparent;box-shadow:none}
+.note .wrapn::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 2px);height:60svh;background:#FFC6DE;pointer-events:none} /* pink skirt under the cloud bank: no cream strip shows as it lifts */
+.note.open,.note.open .npin{pointer-events:none}#note{pointer-events:none}#note:not(.open) .npin{pointer-events:auto} /* only the pinned card takes touches, so a swipe on the visible card ribbon reaches it */.note.open .npin{background:transparent;box-shadow:none}
 .note.open .npin>*:not(.curtain){visibility:hidden}
 @media (max-width:900px){
   .note .copy{font-size:clamp(24px,6.6vw,30px);width:calc(100vw - 40px)}
@@ -734,7 +736,7 @@ html.lite #how .pkpin::before{animation:none}
 #heroDuck.duck-still{background:url(img/lite-hero-ducky.webp) center bottom/contain no-repeat} /* slow network in full mode: the still shows until Rive is ready (only fetched then) */
 /* QA fixes (6 Nov) */
 /* phones: the privacy is revealed at its top, so the Ducky sits clear of the fixed nav; the title fits a 320 screen */
-@media (max-width:760px),(orientation:landscape) and (max-height:500px){#how .pkpin{padding-top:max(88px,8dvh)!important}}
+@media (max-width:760px),(orientation:landscape) and (max-height:500px){#how .pkpin{padding-top:max(88px,8svh)!important}}
 @media (max-width:760px){.pk-title{font-size:clamp(30px,11vw,40px)!important}}
 /* phone held sideways (short and wide): the hero, note, privacy, club and footer are sized to the height instead of the width */
 @media (orientation:landscape) and (max-height:500px){
@@ -834,6 +836,9 @@ body>nav img{transition:filter .25s ease} body>nav.ink img{filter:brightness(0) 
 /* ---------- WAVE OF CARDS: your year, card by card ---------- */
 #cardwave{position:absolute;inset:0;z-index:20} /* covers the old stories stretch; the story phone under it is hidden */
 .gallery .stage{visibility:hidden}
+.gallery .stage #spPhone,.gallery .stage .sp-stk{content-visibility:hidden} /* the story phone is never shown: skip its layout */
+.rw26 .rw26-txt{will-change:transform} /* the shimmer repaints only its own small layer, not the whole 2026 screen */
+@media (pointer:coarse){.rfoot .rf-links a{display:inline-block;padding-block:7px;margin-block:-7px}} /* bigger tap area for the footer links, same layout */
 .gallery{height:340vh!important} /* the wave holds about two screens, then the bands take it into the next section */
 #cardwave .cw-stage{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;position:sticky;top:0;height:100svh;min-height:640px;overflow:hidden;contain:paint;
   background:radial-gradient(circle,#FF83BA 0 3px,transparent 3.5px) 0 0/28px 28px,#FF5BA4} /* boss pick 26 Nov: hot pink with the dot grid */
@@ -883,6 +888,7 @@ body>nav img{transition:filter .25s ease} body>nav.ink img{filter:brightness(0) 
     content still lays out in the same svh box as before, so nothing moves when the bars are showing */
  .hero,.note .npin,#cardwave .cw-stage,.gallery .stage,.track,.meet .bc{box-sizing:border-box!important;height:100lvh!important;border-bottom:calc(100lvh - 100svh) solid transparent!important}
  .rw26 .rw26-in{box-sizing:border-box!important;height:calc(max(100svh,600px) + 100lvh - 100svh)!important;border-bottom:calc(100lvh - 100svh) solid transparent!important}
+ @media (orientation:landscape) and (max-height:500px){.rw26 .rw26-in{height:calc(100svh + 100lvh - 100svh)!important}} /* landscape phone: the 2026 screen is one screen tall, so Get Ente stays on it */
  .note .npin{border-bottom-color:#FFC6DE!important} /* the note's bottom edge is its pink clouds, not the cream behind them */
  .hero,.note .npin{overflow:visible!important;clip-path:inset(0)} /* the big Ducky and the camera Ducky carry on into the strip instead of being sliced; clipped at the full box (the wipes' own clip-paths take over while they run) */
 }
@@ -897,9 +903,9 @@ body>nav img{transition:filter .25s ease} body>nav.ink img{filter:brightness(0) 
 #how .pkpin>.clouds{translate:0 calc((1 - var(--pi,1))*16svh - var(--po,0)*24svh)}
 .meet .bc .wrap>:not(.prow){translate:0 calc((1 - var(--ci,1))*30svh - var(--co,0)*48svh)}
 .meet .bc .prow,.meet .bc .rib-cv{translate:0 calc(var(--co,0)*-34svh)}
-.rw26 .rw26-ttl{translate:0 calc((1 - var(--gi,1))*22svh - var(--go,0)*30svh)}
-.rw26 .rw26-art{translate:0 calc((1 - var(--gi,1))*32svh - var(--go,0)*40svh)}
-.rw26 .rw26-btn{translate:0 calc((1 - var(--gi,1))*44svh - var(--go,0)*52svh)}
+.rw26 .rw26-ttl{translate:0 calc((1 - var(--gi,1))*22svh - var(--go,0)*52svh)}
+.rw26 .rw26-art{translate:0 calc((1 - var(--gi,1))*32svh - var(--go,0)*42svh)}
+.rw26 .rw26-btn{translate:0 calc((1 - var(--gi,1))*44svh - var(--go,0)*32svh)} /* leaving: the lower piece lifts less, so the button never rides over the art (boss 30 Nov) */
 #faq .wrap>h2{translate:0 calc((1 - var(--fi,1))*18svh)}
 #faq .qas{translate:0 calc((1 - var(--fi,1))*32svh)}
 #faq .wrap>a.cta{translate:0 calc((1 - var(--fi,1))*42svh)}
@@ -920,6 +926,7 @@ body>nav img{transition:filter .25s ease} body>nav.ink img{filter:brightness(0) 
  .rw26-free svg{width:.95em;height:.95em}
 }
 @media (max-width:760px) and (prefers-reduced-motion:reduce){.rw26-sp{animation:none}}
+@media (orientation:landscape) and (max-height:500px){#cardwave .cw-stage{min-height:0!important}} /* sideways phone: cards fit the real screen height */
 </style>
 </head>
 <body>
@@ -970,8 +977,7 @@ body>nav img{transition:filter .25s ease} body>nav.ink img{filter:brightness(0) 
 (function(){
   var SEC=document.getElementById('cardwave');if(!SEC)return;var S=SEC.querySelector('.cw-stage');
   var reduce=false;try{reduce=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
-  var CARDS=['00-cover','00b-tunnel','01b-count','01c-top','02a-hue','03a-passport','03b-earth','03c-guess','03d-top3','04a-suspects','04b-race','04b-booth',
-    '07a-shutter','07b-strip','10a-newframe','10b-newfaces','11a-heart','11b-heartcard','12a-ritual','12b-ritual64','12e-mosaic','15a-crowd','15b-crowd','13a-ducky','paintchip','14c-whatayear'];
+  var CARDS=['01b-count','01c-top','03b-earth','04b-booth','04b-race','10a-newframe','12b-ritual64','12e-mosaic','paintchip']; /* boss 30 Nov: only these, looping */
   var N=CARDS.length,NS='http://www.w3.org/2000/svg';
   /* the ribbon: one cream band with an ink edge, a gentle sag across the screen */
   var rib=document.createElementNS(NS,'svg');rib.setAttribute('class','cw-rib');rib.setAttribute('aria-hidden','true');
@@ -986,7 +992,7 @@ body>nav img{transition:filter .25s ease} body>nav.ink img{filter:brightness(0) 
     '<circle cx="24" cy="11" r="4.4" fill="#FFE27A" stroke="#3A322B" stroke-width="1.7"/><circle cx="24" cy="11" r="1.5" fill="#3A322B"/>'+ /* the rivet */
     '<path d="M7.5 25h6" stroke="#FFF6E3" stroke-width="2.2" stroke-linecap="round"/>'+'</svg>'; /* a small shine */
   var sw=[],els=CARDS.map(function(n,i){var d=document.createElement('div');d.className='wv-hang';d.setAttribute('aria-hidden','true');
-    d.innerHTML=CLIP+'<div class="wv-card"><img alt="" loading="lazy" decoding="async" src="v2/assets/screens/'+n+'.webp"></div>';
+    d.innerHTML=CLIP+'<div class="wv-card"><img alt="" loading="lazy" decoding="async" data-s="v2/assets/screens/'+n+'.webp"></div>';
     S.appendChild(d);sw.push({a:0,v:0});return d});
   var W,H,mob,CW,CH,PITCH,RY,A,LAM,CLH;
   function ribY(x){return RY+A*Math.sin(x/LAM*6.2832+.6)}
@@ -1003,6 +1009,9 @@ body>nav img{transition:filter .25s ease} body>nav.ink img{filter:brightness(0) 
     var d='';for(var x=-40;x<=W+40;x+=16)d+=(d?'L':'M')+x+' '+ribY(x).toFixed(1);
     var w=mob?14:22;ribO.setAttribute('d',d);ribI.setAttribute('d',d);ribO.setAttribute('stroke-width',w+6);ribI.setAttribute('stroke-width',w);
   }
+  (function(){function rel(){if(rel.d)return;rel.d=1;S.querySelectorAll('img[data-s]').forEach(function(i){i.loading='eager';i.src=i.dataset.s;i.removeAttribute('data-s')})} /* the card shots load once the hero Ducky has started (or on the first scroll, or after 4s), so they do not slow the page load or his first frame */
+    var h=document.getElementById('hero');if(h){if(h.classList.contains('go'))rel();else new MutationObserver(function(_,o){if(h.classList.contains('go')){o.disconnect();rel()}}).observe(h,{attributes:true,attributeFilter:['class']})}
+    addEventListener('scroll',rel,{once:true,passive:true});addEventListener('load',function(){setTimeout(rel,300)});setTimeout(rel,4000)})();
   build();addEventListener('resize',build);
   var dist=0,speed=.6,cur=.6,last=0,on=false,vel=0,lastY=scrollY,T=0;
   /* scrolling through the stretch pushes the line along faster, then it settles back to the slow drift */
@@ -1400,13 +1409,14 @@ const wave=document.getElementById('wave'),wx=wave.getContext('2d');
 const WPINK='#FF0A7A',WYEL='#FBB72C',WINK='#151515';
 const noteBg=document.getElementById('note');
 let cutInit=false,lastPx=-1,waveW=0,waveH=0,waveDirty=false,waveInk=true,waveShown=true,cutP=0,introT=reduce?9:-1; // waveInk: something is on the canvas; an empty wave is hidden so the compositor skips it
-function sizeWave(){const d=DPR(innerWidth,innerHeight);waveW=innerWidth;waveH=innerHeight;wave.width=waveW*d;wave.height=waveH*d;wx.setTransform(d,0,0,d,0,0)}
+let waveD=0;function sizeWave(){const d=DPR(innerWidth,innerHeight),w=Math.round(innerWidth*d),h=Math.round(innerHeight*d);waveW=innerWidth;waveH=innerHeight;if(w!==wave.width||d!==waveD||h>wave.height||h<wave.height*.8){wave.width=w;wave.height=h;waveD=d;wave.style.height=(wave.height/d)+'px'}wx.setTransform(d,0,0,d,0,0)} // a phone toolbar sliding no longer reallocates the canvas mid-scroll
 sizeWave();addEventListener('resize',sizeWave);
 function edge(y,t,seed){ // [x,y] points left to right: a rolling wave, each layer at its own phase and speed so they slide past each other
   const L=waveW<768?220:360,amp=waveW<768?14:22,step=8,n=Math.ceil(waveW/step)+2,sp=reduce?0:(.9+seed*.25)*(seed%2?1:-1),ph=seed*1.7,pts=[];
   for(let k=0;k<=n;k++){const x=k*step-step,a=x/L*Math.PI*2;pts.push([x,y+Math.sin(a+t*sp+ph)*amp+Math.sin(a*.5-t*sp*.6+ph*2)*amp*.35])}
   return pts;
 }
+const waveF=()=>(waveW<768?14:22)*1.35+2; // a flat cut this far below a band's top edge sits inside the opaque band, so the section under it never shows; a flat inset is cheap to repaint, a moving polygon re-rasters the whole section every frame
 function fillBelowTop(pts,c){ // paints from the top of the screen down to the edge, with the ink line on it
   wx.beginPath();wx.moveTo(pts[0][0],-9);wx.lineTo(pts[pts.length-1][0],-9);
   for(let i=pts.length-1;i>=0;i--)wx.lineTo(pts[i][0],pts[i][1]);
@@ -1433,7 +1443,7 @@ function drawWave(y,now){
   }
   // scroll: the zigzag eats the hero from the bottom, the gallery is already sitting behind it
   const D=G.D,target=clamp(y/(D*.92));
-  cutP+=(target-cutP)*(reduce||!cutInit?1:1-Math.pow(.91,fr));cutInit=true; /* first frame after a load lands at the right place: a reload mid-page must not replay the hero bands */if(Math.abs(target-cutP)<.0005)cutP=target;
+  cutP+=(target-cutP)*(reduce||!cutInit?1:1-Math.pow(window.__GL||.91,fr));cutInit=true; /* first frame after a load lands at the right place: a reload mid-page must not replay the hero bands */if(Math.abs(target-cutP)<.0005)cutP=target;
   if(reduce)noteBg.style.setProperty('--np',1);
   if(!reduce&&cutP!==lastPx){lastPx=cutP;const q=k=>easeSoft((cutP-k)/(1-k)).toFixed(4);hero.style.setProperty('--px',q(0));hero.style.setProperty('--px2',q(.05));hero.style.setProperty('--px3',q(.12));noteBg.style.setProperty('--np',q(0))} // parallax: the word lifts fast, Ducky lags
   if(cutP<=0){hero.style.clipPath='';hero.style.visibility='';return}
@@ -1442,7 +1452,7 @@ function drawWave(y,now){
   const b=Math.max(64,waveH*.12),T=waveH+70-(waveH+140+b*2)*easeSoft(cutP); // eased so the wave starts and lands softly
   const e0=edge(T,t,1),e1=edge(T+b,t,1.5),e2=edge(T+b*2,t,2);
   fillBelow(e1,e2,WYEL);inkLine(e2);fillBelow(e0,e1,WPINK);inkLine(e1);inkLine(e0);
-  hero.style.clipPath=`polygon(0 0,100% 0,${[...e0].reverse().map(v=>`${v[0]}px ${v[1]}px`).join(',')})`;
+  hero.style.clipPath=`inset(0 0 calc(100% - ${(T+waveF()).toFixed(1)}px) 0)`;
 }
 {const pat=new URLSearchParams(location.search).get('bg')||'2';if(pat!=='1')hero.dataset.pat=pat}
 function openHero(){hero.classList.add('go','duck')}
@@ -1492,7 +1502,8 @@ function paintFx(now){
     fg.restore()}
 }
 var fxFull=false,fxLast=0,fxPH=matchMedia('(max-width:760px)');
-function fxLoop(now){if(scrollY<innerHeight*1.05&&cutP<1){if(!fxLo&&!reduce&&(fxStart===null?!hero.classList.contains('intro'):now-fxStart>3500)){fxLo=true;sizeFx()}if(!(fxFull&&fxPH.matches&&now-fxLast<30)){fxLast=now;paintFx(now)}}requestAnimationFrame(fxLoop)}
+var fxVH=innerHeight;addEventListener('resize',()=>{fxVH=innerHeight});
+function fxLoop(now){if(scrollY<fxVH*1.05&&cutP<1){if(!fxLo&&!reduce&&(fxStart===null?!hero.classList.contains('intro'):now-fxStart>3500)){fxLo=true;sizeFx()}if(!(fxFull&&fxPH.matches&&now-fxLast<30)){fxLast=now;paintFx(now)}}requestAnimationFrame(fxLoop)}
 requestAnimationFrame(fxLoop); // first frame runs after the whole script, once OPEN exists
 // Ducky in Rive: jumps up from below, lands, idles (breath + blinks), waves now and then,
 // and his eyes and beak follow the mouse a little while his body drifts the other way
@@ -1555,6 +1566,7 @@ function duckWakeUp(){const n=performance.now();if(!duckAsleep&&n-duckPoke<1000)
   duckIdle=setTimeout(()=>{if(scrollY<innerHeight){duckAsleep=true;duckSet('sleep',true)}},20000)}
 ['pointermove','pointerdown','keydown','wheel','touchstart'].forEach(e=>addEventListener(e,duckWakeUp,{passive:true}));
 addEventListener('pointermove',e=>{const o=duckOver(e.clientX,e.clientY);if(o!==duckHover){duckHover=o;duckSet('hover',o)}});
+['pointerup','pointercancel'].forEach(n=>addEventListener(n,e=>{if(e.pointerType!=='mouse'&&duckHover){duckHover=false;duckSet('hover',false)}},{passive:true})); // a finger lifting off him ends the squint (touch has no pointer-out)
 // notice: a click anywhere and he snaps his look to it, eyes wide, one blink
 let lookK=.08;
 addEventListener('pointerdown',e=>{if(!duckVM||duckOver(e.clientX,e.clientY))return;lookK=.3;setTimeout(()=>lookK=.08,450);duckFire('notice')});
@@ -1652,8 +1664,8 @@ function enter(s){
 // which section owns the screen: the one under the middle line, the later one where two overlap (section 4 sits under the stories' exit).
 // worked out from scroll in tick(), so it is the same going up as going down (an observer never re-fired for the gallery on the way back up)
 let G={},geoDirty=true; // offsets change only when a size does: read them then (a ResizeObserver flags it), never every frame, where each read forced a layout
-let ptNow=null;
-function geo(){rvGeo=null;const cl=document.getElementById('club'),ptm=Math.min(0,innerHeight-how.querySelector('.pkpin').offsetHeight);how.style.setProperty('--pt',ptm+'px');ptNow=null;G={ptMin:ptm,cT:cl.offsetTop,cH:cl.offsetHeight,kT:document.getElementById('faq').offsetTop-innerHeight,rT:document.getElementById('get').offsetTop,fT:document.getElementById('faq').offsetTop,D:herowrap.offsetHeight-hero.clientHeight,nT:noteEl.offsetTop,nH:noteEl.offsetHeight,gT:gal.offsetTop,gH:gal.offsetHeight,hT:how.offsetTop,hH:how.offsetHeight,bH:bank.offsetHeight,cbH:cbBank.offsetHeight,sec:secs.map(e=>[e,e.offsetTop,e.offsetTop+e.offsetHeight])}}
+let ptNow=null,ptMinS=null;
+function geo(){rvGeo=null;const cl=document.getElementById('club'),ptm=Math.min(0,innerHeight-how.querySelector('.pkpin').offsetHeight);if(ptNow===null)how.style.setProperty('--pt',ptm+'px');G={ptMin:ptm,cT:cl.offsetTop,cH:cl.offsetHeight,kT:document.getElementById('faq').offsetTop-VHc,rT:document.getElementById('get').offsetTop,fT:document.getElementById('faq').offsetTop,D:herowrap.offsetHeight-hero.clientHeight,nT:noteEl.offsetTop,nH:noteEl.offsetHeight,gT:gal.offsetTop,gH:gal.offsetHeight,hT:how.offsetTop,hH:how.offsetHeight,bH:bank.offsetHeight,cbH:cbBank.offsetHeight,sec:secs.map(e=>[e,e.offsetTop,e.offsetTop+e.offsetHeight])}}
 function sceneAt(y,vh){const mid=y+vh/2;let s=null;for(const[e,a,b]of G.sec)if(mid>=a&&mid<b)s=e;if(s)enter(s)}
 const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rv.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>rv.observe(el));
@@ -1862,11 +1874,11 @@ addEventListener('pointermove',e=>{set('mx',e.clientX/innerWidth);set('my',e.cli
   const pins=[...document.querySelectorAll('.meet .prow .pin')],stg=document.querySelector('.meet .bc');if(!pins.length||!stg)return;
   const cv=document.createElement('canvas');cv.className='rib-cv';stg.insertBefore(cv,stg.firstChild);const g=cv.getContext('2d');
   let EDGE=null;const SWAY=160,COL=['#3F78EE','#7B3FE4','#FAC63E','#08C225','#A04BE0','#22C7C0'],N=10,GR=2200,DAMP=.992;let M=[],W=0,H=0,OFF=0,dpr=1,on=false,live=false,last=0,hold=null;
-  let setW=0;function setup(){if(innerWidth<=760&&M.length&&innerWidth===setW)return; // a phone fires resize when its address bar slides; the stage is svh based, so only a width change needs new ropes
+  let setW=0,K=1;window.__ribRe=()=>{setW=0;if(M.length)setup()};function setup(){if(innerWidth<=760&&M.length&&innerWidth===setW)return; // a phone fires resize when its address bar slides; the stage is svh based, so only a width change needs new ropes
   setW=innerWidth;live=(innerWidth>900||innerWidth<=760)&&!reduce; // phone (<=760) runs the same ropes with three medals; 761-900 keeps the static grid
-cv.style.display=live?'':'none';pins.forEach(el=>{el.style.transform='none';el.style.translate='none'});if(!live){pins.forEach(el=>el.style.transform='');return}
-    const sr=stg.getBoundingClientRect();W=sr.width;H=sr.height;OFF=innerHeight;dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=(H+OFF)*dpr;g.setTransform(dpr,0,0,dpr,0,dpr*OFF);
-    const ph=innerWidth<=760;EDGE=ph?[-sr.left+4,innerWidth-sr.left-4]:null;const lift=(()=>{const pr=stg.querySelector('.prow');return pr?parseFloat((getComputedStyle(pr).translate||'').split(' ')[1])||0:0})();M=pins.filter(el=>el.getClientRects().length).map(el=>{const i=pins.indexOf(el),r=el.getBoundingClientRect(),R=r.width/2,cx=r.left-sr.left+R,cy=r.top-sr.top+r.height/2-lift,ay=-20,ty=cy-R*.86,L=(ty-ay)/N,pts=[];
+cv.style.display=live?'':'none';pins.forEach(el=>{el.style.transform='none';el.style.translate='none';el.style.visibility=live?'hidden':''});if(!live){pins.forEach(el=>el.style.transform='');return}
+    const sr=stg.getBoundingClientRect();W=sr.width;H=sr.height;{const wr=pins[0].closest('.wrap'),mt=wr&&getComputedStyle(wr).transform;K=mt&&mt!=='none'?(new DOMMatrix(mt)).a||1:1}OFF=innerHeight;dpr=Math.min(innerWidth<=760?1.5:2,devicePixelRatio||1);cv.width=W*dpr;cv.height=(H+OFF)*dpr;g.setTransform(dpr,0,0,dpr,0,dpr*OFF);
+    const ph=innerWidth<=760;EDGE=ph?[-sr.left+4,innerWidth-sr.left-4]:null;const lift=(()=>{const pr=stg.querySelector('.prow');return pr?parseFloat((getComputedStyle(pr).translate||'').split(' ')[1])||0:0})();M=pins.filter(el=>el.getClientRects().length).map(el=>{const i=pins.indexOf(el),r=el.getBoundingClientRect(),R=r.width/2,cx=r.left-sr.left+R,cy=r.top-sr.top+r.height/2-lift*K,ay=-20,ty=cy-R*.86,L=(ty-ay)/N,pts=[];
       for(let k=0;k<=N;k++){const y=ay+L*k;pts.push({x:cx,y,px:cx,py:y,w:k?1:0})}
       pts.push({x:cx,y:cy,px:cx,py:cy,w:.12}); // the medal: heavy, so the ribbon bends around it
       return{el,R,cx0:cx,cy0:cy,L,pts,t0:ph?(dropped?1:Infinity):undefined,col:COL[i%6],rw:ph?Math.round(Math.max(20,R*.56)):Math.min(48,Math.max(30,innerWidth*.032))}})} // on phone the ribbon scales with the medal
@@ -1887,12 +1899,17 @@ cv.style.display=live?'':'none';pins.forEach(el=>{el.style.transform='none';el.s
       {const r=(m.rw+5)/2+3;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;P.forEach(p=>{if(p.x<x0)x0=p.x;if(p.x>x1)x1=p.x;if(p.y<y0)y0=p.y;if(p.y>y1)y1=p.y});m.bb=[x0-r,y0-r,x1+r,y1+r]}
       const line=(w,c)=>{g.beginPath();P.forEach((p,k)=>k?g.lineTo(p.x,p.y):g.moveTo(p.x,p.y));g.lineWidth=w;g.strokeStyle=c;g.lineCap='butt';g.lineJoin='round';g.stroke()};
       line(m.rw+5,'rgba(23,19,15,.22)');line(m.rw,m.col);line(m.rw*.48,'#fff');line(m.rw*.38,m.col);
-      const c=S(m.pts[N+1]),e=P[N+1],ang=Math.atan2(c.x-e.x,c.y-e.y);m.el.style.transform=`translate(${(c.x-m.cx0).toFixed(1)}px,${(c.y-m.cy0).toFixed(1)}px) rotate(${(-ang*57.2958).toFixed(2)}deg)`})}
+      const e=P[N+1],a0=m.pts[N],a1=m.pts[N+1],ddx=a1.x-a0.x,ddy=a1.y-a0.y,dl=Math.hypot(ddx,ddy)||1,c={x:e.x+ddx/dl*m.R*.86,y:e.y+ddy/dl*m.R*.86},ang=Math.atan2(ddx,ddy); /* the medal hangs from the ribbon's real end, centred, even while the drop stretches the ribbon (boss 30 Nov) */m.el.style.transform=`translate(${((c.x-m.cx0)/K).toFixed(1)}px,${((c.y-m.cy0)/K).toFixed(1)}px) rotate(${(-ang*57.2958).toFixed(2)}deg)`;if(m.el.style.visibility)m.el.style.visibility=''})}
   function loop(t){if(!on)return;const dt=Math.min(1/30,(t-(last||t))/1000)||1/60;last=t;step(dt);draw();requestAnimationFrame(loop)}
   const toStage=e=>{const r=stg.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
-  pins.forEach(el=>el.addEventListener('pointerdown',e=>{const m=M.find(m=>m.el===el);if(!live||!m)return;const q=toStage(e);hold={m,x:q.x,y:q.y};el.classList.add('grab');el.setPointerCapture(e.pointerId);e.preventDefault()}));
-  addEventListener('pointermove',e=>{if(hold){const q=toStage(e);hold.x=q.x;hold.y=q.y}},{passive:true});
-  const up=()=>{if(hold){hold.m.el.classList.remove('grab');hold=null}};addEventListener('pointerup',up);addEventListener('pointercancel',up); // let go: it keeps its speed and flies
+  let pend=null; // a finger on a medal: wait to see if it is a sideways drag (grab it) or a scroll (leave it)
+  const grab=(m,el,id,q)=>{const tip=m.pts[N+1];hold={m,ox:q.x-tip.x,oy:q.y-tip.y,x:tip.x,y:tip.y};el.classList.add('grab');try{el.setPointerCapture(id)}catch(_){}}; // the medal keeps its offset under the pointer instead of jumping to it
+  pins.forEach(el=>el.addEventListener('pointerdown',e=>{const m=M.find(m=>m.el===el);if(!live||!m)return;
+    if(e.pointerType==='mouse'){grab(m,el,e.pointerId,toStage(e));e.preventDefault()}else pend={m,el,id:e.pointerId,sx:e.clientX,sy:e.clientY}}));
+  addEventListener('pointermove',e=>{if(pend&&e.pointerId===pend.id){const dx=e.clientX-pend.sx,dy=e.clientY-pend.sy;
+      if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)){const p=pend;pend=null;grab(p.m,p.el,p.id,toStage(e))}else if(Math.abs(dy)>8)pend=null}
+    if(hold){const q=toStage(e);hold.x=q.x-hold.ox;hold.y=q.y-hold.oy}},{passive:true});
+  const up=()=>{pend=null;if(hold){hold.m.el.classList.remove('grab');hold=null}};addEventListener('pointerup',up);addEventListener('pointercancel',up); // let go: it keeps its speed and flies
   let measured=false,dropped=false;
   function drop(){if(!live)return;const n=performance.now();M.forEach((m,i)=>m.t0=n+i*110)} // each ribbon unrolls from the top in turn and lands with a bounce
   addEventListener('resize',()=>{if(measured)setup()});new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!measured){measured=true;setup()}on=e.isIntersecting&&live;if(on){last=0;requestAnimationFrame(loop)}})).observe(stg);
@@ -2062,8 +2079,8 @@ const noteStk=[...document.querySelectorAll('.note .stk2')],noteEl=document.getE
 const PUFF=(i,k)=>`style="animation:puff ${(1.4+((i*7+k*3)%9)/10).toFixed(2)}s ease-in-out -${((i*5+k)%7)/3}s infinite alternate"`;
 // a puff that is round on every side (no flat base), so nothing reads as a hard edge while it flies
 const CLOUD=(c,k)=>`<svg viewBox="-20 -20 240 180" overflow="visible"><g fill="${c}"><circle cx="100" cy="70" r="52" ${PUFF(0,k)}/><circle cx="55" cy="82" r="40" ${PUFF(1,k)}/><circle cx="148" cy="80" r="42" ${PUFF(2,k)}/><circle cx="24" cy="100" r="28" ${PUFF(3,k)}/><circle cx="178" cy="104" r="30" ${PUFF(4,k)}/><circle cx="82" cy="116" r="36" ${PUFF(5,k)}/><circle cx="128" cy="118" r="34" ${PUFF(6,k)}/><circle cx="100" cy="96" r="44"/></g></svg>`;
-const SMv={},SM=(k,t)=>{if(reduce||!(k in SMv)){SMv[k]=t;return t}let v=SMv[k];v+=(t-v)*(1-Math.pow(.91,fr));if(Math.abs(t-v)<.002)v=t;return SMv[k]=v}; // section changes glide like 1 -> 2 (boss 26 Nov) instead of following the scrollbar 1:1
-let noteOpen=false;const cwStage=document.querySelector('#cardwave .cw-stage'),PXS={'--no':'.note .cf,#note .bubbles,#note .wrapn','--ri':'#cardwave .cw-rib,#cardwave .wv-hang','--ro':'#cardwave .cw-rib,#cardwave .wv-hang','--co':'.meet .bc .prow,.meet .bc .rib-cv,.meet .bc .wrap>:not(.prow)','--ci':'.meet .bc .wrap>:not(.prow)','--gi':'.rw26 .rw26-art,.rw26 .rw26-ttl,.rw26 .rw26-btn','--go':'.rw26 .rw26-art,.rw26 .rw26-ttl,.rw26 .rw26-btn','--fi':'#faq .wrap>h2,#faq .qas,#faq .wrap>a.cta','--po':'#how .pk-side,#how .pkpin>.clouds,#how .pk-duck','--pi':'#how .pk-side,#how .pkpin>.clouds,#how .pk-duck'},PXC={},PXH=document.getElementsByClassName('wv-hang'),PX=(el,n,v)=>{if(!el||reduce)return;v=Math.round(v*1e4)/1e4;if(el['_'+n]!==v){el['_'+n]=v;let c=PXC[n];if(!c||c.k!==PXH.length){c=PXC[n]=[...document.querySelectorAll(PXS[n])];c.k=PXH.length}for(const e of c)e.style.setProperty(n,v)}}; // PX: section-change parallax, out = how far the leaving screen has lifted, in = how far the arriving one has risen (boss 26 Nov: copy 1 -> 2 for every change)
+const SMv={},SM=(k,t)=>{if(reduce||!(k in SMv)){SMv[k]=t;return t}let v=SMv[k];v+=(t-v)*(1-Math.pow(window.__GL||.91,fr));if(Math.abs(t-v)<.002)v=t;return SMv[k]=v}; // section changes glide like 1 -> 2 (boss 26 Nov) instead of following the scrollbar 1:1
+let noteOpen=false;const cwStage=document.querySelector('#cardwave .cw-stage'),PXS={'--no':'.note .cf,#note .bubbles,#note .wrapn','--ri':'#cardwave .cw-rib,#cardwave .wv-hang','--ro':'#cardwave .cw-rib,#cardwave .wv-hang','--co':'.meet .bc .prow,.meet .bc .rib-cv,.meet .bc .wrap>:not(.prow)','--ci':'.meet .bc .wrap>:not(.prow)','--gi':'.rw26 .rw26-art,.rw26 .rw26-ttl,.rw26 .rw26-btn','--go':'.rw26 .rw26-art,.rw26 .rw26-ttl,.rw26 .rw26-btn','--fi':'#faq .wrap>h2,#faq .qas,#faq .wrap>a.cta','--po':'#how .pk-side,#how .pkpin>.clouds,#how .pk-duck,#how .pkpin','--pi':'#how .pk-side,#how .pkpin>.clouds,#how .pk-duck,#how .pkpin'},PXC={},PXH=document.getElementsByClassName('wv-hang'),PX=(el,n,v)=>{if(!el||reduce)return;v=Math.round(v*1e4)/1e4;if(el['_'+n]!==v){el['_'+n]=v;let c=PXC[n];if(!c||c.k!==PXH.length){c=PXC[n]=[...document.querySelectorAll(PXS[n])];c.k=PXH.length}for(const e of c)e.style.setProperty(n,v)}}; // PX: section-change parallax, out = how far the leaving screen has lifted, in = how far the arriving one has risen (boss 26 Nov: copy 1 -> 2 for every change)
 const notePin=noteEl.querySelector('.npin'),bank=document.createElement('div');bank.className='bank';noteEl.querySelector('.curtain').appendChild(bank); // bank kept only so geo() can measure it; 2 -> 3 now uses the wave bands
 // the inline stickers pop in one after another once the hero has mostly wiped away
 // his first frames make a fresh Rive context compile its shaders and size its buffers, a ~0.8 s GPU stall. So he loads with the hero
@@ -2099,7 +2116,7 @@ noteEl.querySelectorAll('.ist').forEach((e,i)=>e.style.setProperty("--d",(i*.22)
 function hold(el,off){if(!!el._held===off)return;if(off){el._held=el.getAnimations({subtree:true}).filter(a=>a.playState==='running');el._held.forEach(a=>a.pause())}else{el._held.forEach(a=>{if(a.playState==='paused')a.play()});el._held=null}}
 const clubBc=document.querySelector('#club .bc'),faqEl=document.getElementById('faq');const getEl=document.getElementById('get');let getBurst=false;
 {const ro=new ResizeObserver(()=>geoDirty=true);[document.documentElement,herowrap,hero,noteEl,gal,how,bank,faqEl,...secs].forEach(e=>e&&ro.observe(e));addEventListener('resize',()=>geoDirty=true);addEventListener('load',()=>geoDirty=true)}
-let tickLast=0,fr=1,howCut=false,rvOffHow=false,rvOffStage=false,VHc=innerHeight;addEventListener('resize',()=>{VHc=innerHeight});
+let tickLast=0,fr=1,howCut=false,rvOffHow=false,rvOffStage=false,VHc=innerHeight,VWc=innerWidth;const vhProbe=document.createElement('div');vhProbe.style.cssText='position:absolute;top:0;left:0;width:0;height:100svh;visibility:hidden;pointer-events:none';document.body.appendChild(vhProbe);const stableVH=()=>(matchMedia('(pointer:coarse)').matches&&vhProbe.offsetHeight)||innerHeight;VHc=stableVH();addEventListener('resize',()=>{if(innerWidth!==VWc||!matchMedia('(pointer:coarse)').matches)VHc=stableVH();VWc=innerWidth});
 // perf (phones): each Rive Ducky draws only while some of its canvas can actually be seen. Positions come from cached offsets, no layout reads.
 var rvGeo=null;function rvSeen(y,vh){if(!rvGeo){const hd=document.getElementById('heroDuck'),cd=document.getElementById('camDuck'),np=noteEl.querySelector('.npin');rvGeo={hO:hd.offsetTop,hH:hd.offsetHeight,cO:cd.offsetTop,cH:cd.offsetHeight,svh:np.clientHeight}}
   if(cutP<=0||cutP>=1)return[cutP<1,cutP>0];const M=40,amp=(waveW<768?14:22)*1.35+4,b=Math.max(64,waveH*.12),T=waveH+70-(waveH+140+b*2)*easeSoft(cutP),
@@ -2112,7 +2129,8 @@ function tick(){
   if(geoDirty){geoDirty=false;geo()}sceneAt(y,vh);
   // privacy taller than the screen (phones): it is revealed pinned at its TOP (Ducky and title under the nav), then scrolls up to its notes and holds there.
   // Before, it pinned at its bottom from the start, so on short phones the Ducky and the title were never on screen
-  if(G.ptMin<0){const pt=Math.max(G.ptMin,Math.min(0,G.gT+G.gH-vh-y));if(pt!==ptNow){ptNow=pt;how.style.setProperty('--pt',pt.toFixed(0)+'px')}}
+  if(ptMinS===null||G.ptMin>ptMinS)ptMinS=G.ptMin;else{ /* bars hide: snap so no strip shows under the pin; bars return: glide */ptMinS+=(G.ptMin-ptMinS)*(1-Math.pow(.85,fr));if(Math.abs(G.ptMin-ptMinS)<.5)ptMinS=G.ptMin}
+  if(G.ptMin<0){const pt=Math.max(ptMinS,Math.min(0,G.gT+G.gH-vh-y));if(pt!==ptNow){ptNow=pt;how.style.setProperty('--pt',pt.toFixed(0)+'px')}}
   set('scroll',y);
   drawWave(y,tn);
   // section 2: stickers drift at their own depth while the note is pinned
@@ -2123,16 +2141,16 @@ function tick(){
    if(np>0&&np<.999){waveInk=true;const b=Math.max(64,waveH*.12),T=waveH+70-(waveH+140+b*2)*easeSoft(np),tt=performance.now()/1000,e0=edge(T,tt,1),e1=edge(T+b,tt,1.5),e2=edge(T+b*2,tt,2);
      fillBelow(e1,e2,WYEL);inkLine(e2);fillBelow(e0,e1,'#F46422');inkLine(e1);inkLine(e0);
      const oy=-Math.min(0,G.nT+G.nH-vh-y); // the pinned screen's own top, once the note starts to scroll away
-     notePin.style.clipPath=`polygon(0 0,100% 0,${[...e0].reverse().map(v=>`${v[0].toFixed(0)}px ${(v[1]+oy).toFixed(1)}px`).join(',')})`}
+     notePin.style.clipPath=`inset(0 0 calc(100% - ${(T+waveF()+oy).toFixed(1)}px) 0)`}
    else notePin.style.clipPath=np>=.999?'inset(0 0 100% 0)':'';
    if((np>=.999)!==noteOpen){noteOpen=np>=.999;noteEl.classList.toggle('open',noteOpen)}window.ribHold=np<=0}
 
 
   // badge club -> 2026 Duckies CTA (boss 26 Nov): the same wave bands rise over the held club; the blue CTA shows only below the lowest band
-  {const r=getEl;if(r){const rp=SM('r',reduce?(y>G.rT+vh*.5?1:0):clamp((y-G.rT)/vh));window.rw26Show&&rw26Show(rp>0);PX(clubEl,'--co',easeSoft(rp));PX(r,'--gi',easeSoft(rp));
+  {const r=getEl;if(r){const rp=SM('r',reduce?(y>G.rT+vh*.5?1:0):clamp((y-G.rT)/vh));window.rw26Show&&rw26Show(rp>0&&!(SMv.f>=.999)); /* paused while the FAQ fully covers it */PX(clubEl,'--co',easeSoft(rp));PX(r,'--gi',easeSoft(rp));
     if(rp>0&&rp<.999){waveInk=true;const b=Math.max(64,waveH*.12),T=waveH+70-(waveH+140+b*2)*easeSoft(rp),tt=performance.now()/1000,e0=edge(T,tt,1),e1=edge(T+b,tt,1.5),e2=edge(T+b*2,tt,2);
       fillBelow(e1,e2,WYEL);inkLine(e2);fillBelow(e0,e1,'#F46422');inkLine(e1);inkLine(e0);
-      const oy=y-G.cT;clubEl.style.clipPath=`polygon(0 0,100% 0,${[...e0].reverse().map(v=>`${v[0].toFixed(0)}px ${(v[1]+oy).toFixed(1)}px`).join(',')})`} // the club is cut away above the bands
+      const oy=y-G.cT;clubEl.style.clipPath=`inset(0 0 calc(100% - ${(T+waveF()+oy).toFixed(1)}px) 0)`} // the club is cut away above the bands
     else clubEl.style.clipPath=rp>=.999?'inset(0 0 100% 0)':'';
     if(rp>.82&&!getBurst){getBurst=true;window.rw26Burst&&rw26Burst()}else if(rp<.3&&getBurst){getBurst=false;window.rw26Reset&&rw26Reset()}}}
   // badge club -> FAQ (boss 5 Nov, brand assets gone): bands rise over the held club; the FAQ shows only below the lowest band
@@ -2140,22 +2158,22 @@ function tick(){
     if(fp>0&&fp<.999){waveInk=true;const b=Math.max(64,waveH*.12),T=waveH+70-(waveH+140+b*2)*easeSoft(fp),tt=performance.now()/1000,e0=edge(T,tt,1),e1=edge(T+b,tt,1.5),e2=edge(T+b*2,tt,2),ft=G.fT-y;
       fillBelow(e1,e2,WYEL);inkLine(e2);fillBelow(e0,e1,'#F46422');inkLine(e1);inkLine(e0);
       f.style.transform=ft>0?`translateY(${(-ft).toFixed(1)}px)`:''; // held at the top of the screen while it is revealed, so it is already there under the bands
-      f.style.clipPath=`polygon(${e2.map(v=>`${v[0].toFixed(0)}px ${v[1].toFixed(1)}px`).join(',')},${waveW+20}px 100%,-20px 100%)`}
+      f.style.clipPath=`inset(${(T+2*b-waveF()).toFixed(1)}px 0 0 0)`}
     else{f.style.clipPath=fp<=0?'inset(0 0 100% 0)':'';f.style.transform=''}}}
   // section 5 -> 6 (boss 5 Nov): the same wave bands as 1 -> 2. The privacy screen holds while the bands rise and cut it away; the badge club waits pinned underneath
   {const p=SM('h',reduce?(y>G.hT+G.hH-1.5*vh?1:0):clamp((y-(G.hT+G.hH-2*vh))/vh)),oy=y-G.hT;PX(how,'--po',easeSoft(p));PX(clubEl,'--ci',easeSoft(p));
    if(p>0&&p<.999){waveInk=true;const b=Math.max(64,waveH*.12),T=waveH+70-(waveH+140+b*2)*easeSoft(p),tt=performance.now()/1000,e0=edge(T,tt,1),e1=edge(T+b,tt,1.5),e2=edge(T+b*2,tt,2);
      fillBelow(e1,e2,WYEL);inkLine(e2);fillBelow(e0,e1,'#F46422');inkLine(e1);inkLine(e0);
-     how.style.clipPath=`polygon(0 0,100% 0,${[...e0].reverse().map(v=>`${v[0].toFixed(0)}px ${(v[1]+oy).toFixed(1)}px`).join(',')})`}
+     how.style.clipPath=`inset(0 0 calc(100% - ${(T+waveF()+oy).toFixed(1)}px) 0)`}
    else how.style.clipPath=p>=.999?'inset(0 0 100% 0)':'';howCut=p>=.999;
    const open=p>0;if(open!==ribPink){ribPink=open;clubEl.classList.toggle('cb-open',open);const c=open?'#F9409A':'#08C225',rgb=hex(c);document.body.style.backgroundColor=c;set('tr',rgb[0]);set('tg',rgb[1]);set('tb',rgb[2])}
-   window.medalDrop&&window.medalDrop(p>=(innerWidth<=760?.65:.5)?1:p<=0?0:null)} // the medals drop in as the bands clear them (on phone a little later, they sit under the bands longer)
+   window.medalDrop&&window.medalDrop(p>=(VWc<=760?.65:.5)?1:p<=0?0:null)} // the medals drop in as the bands clear them (on phone a little later, they sit under the bands longer)
   const gp=clamp((y-(G.gT+vh*.75))/(G.gH-1.75*vh));
   // section 3 stories run off gp; only drawn while the gallery is near the screen
   {const g0=G.gT;
    if(y>g0-vh&&y<g0+G.gH){
      const gw=1-vh/(G.gH-1.75*vh),want=Math.min(gp/gw*N,N-1e-4),wi=clamp((y-g0-.15*vh)/(.5*vh)),wz=clamp((gp-gw)/(1-gw));
-     if(reduce||spS<0){spS=want;spI=wi;spZ=wz}else{const k=1-Math.pow(.84,fr);spS=Math.abs(want-spS)<.0005?want:spS+(want-spS)*k;spI=Math.abs(wi-spI)<.001?wi:spI+(wi-spI)*k;spZ=Math.abs(wz-spZ)<.0005?wz:spZ+(wz-spZ)*(1-Math.pow(.91,fr))}
+     if(reduce||spS<0){spS=want;spI=wi;spZ=wz}else{const k=1-Math.pow(.84,fr);spS=Math.abs(want-spS)<.0005?want:spS+(want-spS)*k;spI=Math.abs(wi-spI)<.001?wi:spI+(wi-spI)*k;spZ=Math.abs(wz-spZ)<.0005?wz:spZ+(wz-spZ)*(1-Math.pow(window.__GL||.91,fr))}
      if(Math.abs(spS-spLS)>1e-5||Math.abs(spI-spLI)>1e-4||spZ!==spLZ){spLS=spS;spLI=spI;spLZ=spZ;spRender(spS,spI)}
      const i=Math.min(N-1,Math.floor(spS)),l=spS-i;setActive(i+1<N&&l>T0+(1-T0)/2?i+1:i);
      // exit to section 4: the same wave bands as hero -> section 2 rise up over the stories, the privacy green comes in under them
@@ -2163,7 +2181,7 @@ function tick(){
      if(spZ>0&&spZ<.999){waveInk=true;const b=Math.max(64,waveH*.12),T=waveH+70-(waveH+140+b*2)*easeSoft(spZ),tt=performance.now()/1000;
        const e0=edge(T,tt,1),e1=edge(T+b,tt,1.5),e2=edge(T+b*2,tt,2);
        fillBelow(e1,e2,WYEL);inkLine(e2);fillBelow(e0,e1,'#F46422');inkLine(e1);inkLine(e0);
-       stage.style.clipPath=`polygon(0 0,100% 0,${[...e0].reverse().map(v=>`${v[0].toFixed(0)}px ${v[1].toFixed(1)}px`).join(',')})`} // the stories are cut away above the bands; the privacy section waits underneath
+       stage.style.clipPath=`inset(0 0 calc(100% - ${(T+waveF()).toFixed(1)}px) 0)`} // the stories are cut away above the bands; the privacy section waits underneath
      else stage.style.clipPath=spZ>=.999?'inset(0 0 100% 0)':'';
      stage.classList.toggle('sp-done',spZ>=.999);
      if(spZ>.06)how.classList.add('play');
@@ -2171,7 +2189,7 @@ function tick(){
    }else spS=-1}
   if(y>Math.max(G.gT-2.5*vh,vh*.3))rwWarm(S[0].card);{const so=!(y>G.gT-vh&&y<G.gT+G.gH)||spZ>=.999,ho=y+vh<G.hT||y>G.hT+G.hH||howCut;hold(stage,so);hold(how,ho);
    if(so!==rvOffStage){rvOffStage=so;stage.classList.toggle('rv-off',so)}if(ho!==rvOffHow){rvOffHow=ho;how.classList.toggle('rv-off',ho)}}hold(noteEl,y>G.nT+G.nH);hold(hero,cutP>=1);
-  {const ph=innerWidth<=760&&!reduce,sv=ph?rvSeen(y,vh):[true,true];riveVis(cutP<1&&sv[0],cutP>0&&!noteEl.classList.contains('open')&&y<G.nT+G.nH&&sv[1])}bgRive(y>G.hT+.1*vh&&y<G.hT+1.2*vh,y>G.hT-.6*vh); // plays only where it shows: just above the privacy section and around the kit. Everywhere else an opaque section covers it
+  {const ph=VWc<=760&&!reduce,sv=ph?rvSeen(y,vh):[true,true];riveVis(cutP<1&&sv[0],cutP>0&&!noteEl.classList.contains('open')&&y<G.nT+G.nH&&sv[1])}bgRive(y>G.hT+.1*vh&&y<G.hT+1.2*vh,y>G.hT-.6*vh); // plays only where it shows: just above the privacy section and around the kit. Everywhere else an opaque section covers it
   if(waveInk!==waveShown){waveShown=waveInk;wave.style.visibility=waveInk?'':'hidden'}
   stepRace();
   // race removed: nothing to draw
@@ -2225,18 +2243,18 @@ pile.addEventListener('click',()=>{if(busy)return;busy=true;i=(i+1)%B.length;
 </script>
 <script>
 /* keep the FAQ pinned by its bottom edge so the footer covers it instead of pushing it away */
-(()=>{const f=document.getElementById('faq');if(!f)return;const fit=()=>{f.style.top=Math.min(0,innerHeight-f.offsetHeight)+'px'};fit();addEventListener('resize',fit);addEventListener('load',fit)})();
+(()=>{const f=document.getElementById('faq');if(!f)return;const fit=()=>{f.style.top=Math.min(0,innerHeight-f.offsetHeight)+'px'};fit();addEventListener('resize',fit);addEventListener('load',fit);f.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',fit))})(); // an opened answer makes the FAQ taller: refit so the last answers can still be read
 
 // keep the privacy rays centred on the Ducky
 {const pin=document.querySelector('#how .pkpin'),dk=document.querySelector('#how svg.pk-duck');
- const place=()=>{if(!pin||!dk)return;const a=pin.getBoundingClientRect(),b=dk.getBoundingClientRect();pin.style.setProperty('--rx',(b.left+b.width/2-a.left).toFixed(0)+'px');pin.style.setProperty('--ry',(b.top+b.height*.48-a.top).toFixed(0)+'px')};
+ const place=()=>{if(!pin||!dk)return;const a=pin.getBoundingClientRect(),b=dk.getBoundingClientRect();pin.style.setProperty('--rx',(b.left+b.width/2-a.left).toFixed(0)+'px');const ty=parseFloat((getComputedStyle(dk).translate||'').split(' ')[1])||0;pin.style.setProperty('--ry',(b.top-ty+b.height*.48-a.top).toFixed(0)+'px')};
  addEventListener('resize',place);addEventListener('load',place);setTimeout(place,600);}
 
 // phones: the badge club stage is one pinned screen, so its medals + title are scaled down to fit that screen instead of being cut off
 {const bc=document.querySelector('#club .bc'),w=bc&&bc.querySelector('.wrap');
- const fit=()=>{if(!w)return;w.style.transform='';w.style.transformOrigin='50% 0';if(innerWidth>900)return;const room=bc.clientHeight-24,need=w.scrollHeight+w.offsetTop;
-  if(need>room){const k=Math.max(.6,room/need);w.style.transform=`scale(${k.toFixed(3)})`}};
- addEventListener('resize',()=>{fit();how._pinH=0});addEventListener('load',fit);setTimeout(fit,700);}
+ let fk='',fW=innerWidth;const fit=()=>{if(!w)return;const room=bc.clientHeight-24,lay=Math.max(...[...w.children].map(c=>c.offsetTop+c.offsetHeight))+w.offsetTop,need=Math.max(lay*1.06,bc.clientHeight),k=(innerWidth>900&&innerHeight>560)||need<=room?'':Math.max(.6,room/need).toFixed(3);
+  if(k===fk)return;fk=k;w.style.transformOrigin='50% 0';w.style.transform=k?`scale(${k})`:'';window.__ribRe&&window.__ribRe()}; // ropes are re-measured whenever the fit scale changes, so they stay centred on the medals (boss 30 Nov)
+ addEventListener('resize',()=>{if(innerWidth!==fW||!matchMedia('(pointer:coarse)').matches){fW=innerWidth;fit()}how._pinH=0});addEventListener('load',fit);setTimeout(fit,700);} // a phone's toolbar slide keeps the width: the scale stays put under the finger
 
 // the fixed nav steps aside while the footer is under it (the footer carries its own logo and button)
 {const nav=document.querySelector('body>nav'),ft=document.querySelector('.rfoot');let io,lh=0;
@@ -2259,5 +2277,8 @@ pile.addEventListener('click',()=>{if(busy)return;busy=true;i=(i+1)%B.length;
  addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(chk)},{passive:true});addEventListener('resize',chk);addEventListener('load',chk);nav&&nav.addEventListener('transitionend',chk);
  new MutationObserver(()=>{if(!q)q=requestAnimationFrame(chk)}).observe(document.body,{attributes:true,attributeFilter:['class']});} // nav-off flips after the scroll event that caused it, so check again when it does (a fling that stops just above the footer kept the cards unmasked)
 </script>
-<script>/* phone lag fix 29 Nov: decorative CSS animations pause while their section is more than a screen away */(function(){if(!window.IntersectionObserver)return;var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('offscr',!e.isIntersecting)})},{rootMargin:'100% 0px'});['note','gallery','cardwave','how','club','get','faq'].forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)})})()</script><style>.offscr *,.offscr *::before,.offscr *::after{animation-play-state:paused!important}</style></body>
+<script>/* phone lag fix 29 Nov: decorative CSS animations pause while their section is more than a screen away */(function(){if(!window.IntersectionObserver)return;var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('offscr',!e.isIntersecting)})},{rootMargin:'100% 0px'});['note','gallery','cardwave','how','club','get','faq'].forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)})})()</script><style>.offscr *,.offscr *::before,.offscr *::after{animation-play-state:paused!important}
+/* privacy screen holds about half a screen instead of 1.2 (boss 30 Nov: too much scroll to reach the next section) */
+@media (min-width:761px) and (min-height:501px){#how{min-height:350svh!important}}
+@media (max-width:760px),(orientation:landscape) and (max-height:500px){#how>.pkspace{height:215svh!important}}</style></body>
 </html>
